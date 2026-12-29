@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "23-0-0-add-migrate-runs-to-git-ignore"
+      "23-2-0-set-cache-on-executor-target-defaults"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -774,7 +774,14 @@
             "type": "UPDATE"
           }
         ],
-        "ref": "fb84447e7a07316c9d16f9b0d2f6d768760acdc0",
+        "ref": "432a153c1514855c23b14fd4b939de5e99a6c212",
+        "nextSteps": []
+      },
+      "23-2-0-set-cache-on-executor-target-defaults": {
+        "type": "successful",
+        "name": "23-2-0-set-cache-on-executor-target-defaults",
+        "changedFiles": [],
+        "ref": "cbd9ee3d5350429c75f2d28e8442e7166a5b5374",
         "nextSteps": []
       }
     }
