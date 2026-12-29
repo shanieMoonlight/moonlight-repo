@@ -92,3 +92,4 @@ docs/work_in_progress
 .nx/polygraph
 .claude/settings.local.json
 .nx/self-healing
+.nx/migrate-runs

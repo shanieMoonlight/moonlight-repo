@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "23-0-0-consolidate-release-tag-config"
+      "23-0-0-add-migrate-runs-to-git-ignore"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -762,7 +762,19 @@
             "type": "UPDATE"
           }
         ],
-        "ref": "7ad5309808ce5d315c114b56f15ec76a4644fa6a",
+        "ref": "0ce9e4539a7e7512796d21b6bf93f07d92ead3e4",
+        "nextSteps": []
+      },
+      "23-0-0-add-migrate-runs-to-git-ignore": {
+        "type": "successful",
+        "name": "23-0-0-add-migrate-runs-to-git-ignore",
+        "changedFiles": [
+          {
+            "path": ".gitignore",
+            "type": "UPDATE"
+          }
+        ],
+        "ref": "fb84447e7a07316c9d16f9b0d2f6d768760acdc0",
         "nextSteps": []
       }
     }
