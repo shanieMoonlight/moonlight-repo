@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "update-23-0-0-migrate-create-nodes-v2-import"
+      "set-ts-jest-isolated-modules"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -830,7 +830,14 @@
         "type": "successful",
         "name": "update-23-0-0-migrate-create-nodes-v2-import",
         "changedFiles": [],
-        "ref": "38211541d4978feac8bfe190eb783e2275f0a884",
+        "ref": "6b4485c484fbdb8f20e6543bfe882e4018340265",
+        "nextSteps": []
+      },
+      "set-ts-jest-isolated-modules": {
+        "type": "successful",
+        "name": "set-ts-jest-isolated-modules",
+        "changedFiles": [],
+        "ref": "efe37ccd708bb5d5002056f81fe8330c88f49b93",
         "nextSteps": []
       }
     }
