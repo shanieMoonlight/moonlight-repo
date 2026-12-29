@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "set-ts-jest-isolated-modules"
+      "update-executor-lint-inputs"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -837,7 +837,20 @@
         "type": "successful",
         "name": "set-ts-jest-isolated-modules",
         "changedFiles": [],
-        "ref": "efe37ccd708bb5d5002056f81fe8330c88f49b93",
+        "ref": "a827d0c00cbbd25acbeb9f3c5c5eb24f49804b79",
+        "nextSteps": [],
+        "acknowledgedPrompt": true
+      },
+      "update-executor-lint-inputs": {
+        "type": "successful",
+        "name": "update-executor-lint-inputs",
+        "changedFiles": [
+          {
+            "path": "nx.json",
+            "type": "UPDATE"
+          }
+        ],
+        "ref": "0153c4b230e90e8ef456d51e5187e5fc3111002a",
         "nextSteps": []
       }
     }
