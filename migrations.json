@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "23-0-0-move-typescript-compilation-import"
+      "update-snapshot-guide-link"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -788,7 +788,14 @@
         "type": "successful",
         "name": "23-0-0-move-typescript-compilation-import",
         "changedFiles": [],
-        "ref": "32d98387b107c9726412fd4eb345296e5a5dd0a9",
+        "ref": "0f11700a661fae40ae2582c4a2de1a0475a55d55",
+        "nextSteps": []
+      },
+      "update-snapshot-guide-link": {
+        "type": "successful",
+        "name": "update-snapshot-guide-link",
+        "changedFiles": [],
+        "ref": "ccccd1b733d4a9839eec0ee49441988425c3265b",
         "nextSteps": []
       }
     }
