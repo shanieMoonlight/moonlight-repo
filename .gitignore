@@ -89,3 +89,4 @@ __screenshots__/
 **/test.spec.sample.ts
 docs/work_in_progress
 .claude/worktrees
+.nx/polygraph
