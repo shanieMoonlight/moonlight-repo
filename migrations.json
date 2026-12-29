@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "23-2-0-set-cache-on-executor-target-defaults"
+      "23-0-0-move-typescript-compilation-import"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -781,7 +781,14 @@
         "type": "successful",
         "name": "23-2-0-set-cache-on-executor-target-defaults",
         "changedFiles": [],
-        "ref": "cbd9ee3d5350429c75f2d28e8442e7166a5b5374",
+        "ref": "dd53c337a6c3d370da3a1978641071ce43cac879",
+        "nextSteps": []
+      },
+      "23-0-0-move-typescript-compilation-import": {
+        "type": "successful",
+        "name": "23-0-0-move-typescript-compilation-import",
+        "changedFiles": [],
+        "ref": "32d98387b107c9726412fd4eb345296e5a5dd0a9",
         "nextSteps": []
       }
     }
