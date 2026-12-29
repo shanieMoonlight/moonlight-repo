@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "22-6-0-enable-analytics-prompt"
+      "22-7-0-add-self-healing-to-gitignore"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -478,7 +478,23 @@
         "type": "successful",
         "name": "22-6-0-enable-analytics-prompt",
         "changedFiles": [],
-        "ref": "5bbf465490e56a91c63021803b4fafd19d8ba518",
+        "ref": "6d0c9b20e08fcb6071f55e792086510c41abbc16",
+        "nextSteps": []
+      },
+      "22-7-0-add-self-healing-to-gitignore": {
+        "type": "successful",
+        "name": "22-7-0-add-self-healing-to-gitignore",
+        "changedFiles": [
+          {
+            "path": ".gitignore",
+            "type": "UPDATE"
+          },
+          {
+            "path": ".prettierignore",
+            "type": "UPDATE"
+          }
+        ],
+        "ref": "5e474007e123c189a3253e2fcce4a4811da3db0d",
         "nextSteps": []
       }
     }
