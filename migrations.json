@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "migrate-jest-executor-setup-file"
+      "migrate-jest-configuration-skip-setup-file"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -816,7 +816,14 @@
         "type": "successful",
         "name": "migrate-jest-executor-setup-file",
         "changedFiles": [],
-        "ref": "cc347244b7160644660e0ede6ec4f012a196c84b",
+        "ref": "3e454f47b18249f6f272ed4a2cbe1a3c5fb7f673",
+        "nextSteps": []
+      },
+      "migrate-jest-configuration-skip-setup-file": {
+        "type": "successful",
+        "name": "migrate-jest-configuration-skip-setup-file",
+        "changedFiles": [],
+        "ref": "6d82a4b6890fd80d29af023272fdb564f766a791",
         "nextSteps": []
       }
     }
