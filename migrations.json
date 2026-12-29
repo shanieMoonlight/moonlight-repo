@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "22-7-0-add-polygraph-to-git-ignore"
+      "22-6-0-add-claude-settings-local-to-git-ignore"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -459,7 +459,19 @@
             "type": "UPDATE"
           }
         ],
-        "ref": "c9fc5fb19dc3a79680dade09cccd5fd34b944219",
+        "ref": "4b8fa608c713c75c69e617740192b2898b71628c",
+        "nextSteps": []
+      },
+      "22-6-0-add-claude-settings-local-to-git-ignore": {
+        "type": "successful",
+        "name": "22-6-0-add-claude-settings-local-to-git-ignore",
+        "changedFiles": [
+          {
+            "path": ".gitignore",
+            "type": "UPDATE"
+          }
+        ],
+        "ref": "e16efd2d9f13198a6eacf22f0a3de6052f4a3fb5",
         "nextSteps": []
       }
     }
