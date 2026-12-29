@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "update-executor-lint-inputs"
+      "rewrite-eslint-internal-subpath-imports"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -850,7 +850,14 @@
             "type": "UPDATE"
           }
         ],
-        "ref": "0153c4b230e90e8ef456d51e5187e5fc3111002a",
+        "ref": "2d3c56f2a6eeb6d1de1d8b761c043dfd41c0e552",
+        "nextSteps": []
+      },
+      "rewrite-eslint-internal-subpath-imports": {
+        "type": "successful",
+        "name": "rewrite-eslint-internal-subpath-imports",
+        "changedFiles": [],
+        "ref": "638f61094a7c3fc60c107b4e45c1b29f8a85b25c",
         "nextSteps": []
       }
     }
