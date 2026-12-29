@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "update-23-1-0-convert-to-flat-config"
+      "update-23-1-0-remove-removed-typescript-eslint-extension-rules"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -871,10 +871,18 @@
         "type": "successful",
         "name": "update-23-1-0-convert-to-flat-config",
         "changedFiles": [],
-        "ref": "a96617fd4ad676e7e159e68837ba7ad94a2de368",
+        "ref": "04cf04a17dd6fe0e3c41e0a6b9e3d391747715a9",
         "nextSteps": [
           "Convert these JavaScript-based ESLint configs to flat config manually: functions/.eslintrc.js."
-        ]
+        ],
+        "acknowledgedPrompt": true
+      },
+      "update-23-1-0-remove-removed-typescript-eslint-extension-rules": {
+        "type": "successful",
+        "name": "update-23-1-0-remove-removed-typescript-eslint-extension-rules",
+        "changedFiles": [],
+        "ref": "1f4877e37550d85ff9bdf4153c813ab5142aa952",
+        "nextSteps": []
       }
     }
   }
