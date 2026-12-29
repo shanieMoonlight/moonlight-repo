@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "22-7-0-add-self-healing-to-gitignore"
+      "23-0-0-consolidate-release-tag-config"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -494,7 +494,275 @@
             "type": "UPDATE"
           }
         ],
-        "ref": "5e474007e123c189a3253e2fcce4a4811da3db0d",
+        "ref": "aa71b415f25e36e8b0feb4661a596928c5fe491b",
+        "nextSteps": []
+      },
+      "23-0-0-consolidate-release-tag-config": {
+        "type": "successful",
+        "name": "23-0-0-consolidate-release-tag-config",
+        "changedFiles": [
+          {
+            "path": "libs/@apps/hub/@core/config/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/@entry-point/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/@route-defs/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/@entry-point/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/@route-defs/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/config/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/auth-service/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/dotnet-di-reg-test/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/firebase-deploy/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/first-error/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/hash/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/home/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/mat-theming/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/mini-state/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/portal/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/prog-img-tutorial/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/route-defs-tutorial/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/features/value-generated-never/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/ui/buttons/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/ui/deferred-grid/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/blog/ui/nav/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/main/@entry-point/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/main/config/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/main/features/home/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/main/features/open-source/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/main/features/tester/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/main/ui/nav/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/sections/main/utils/title/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/shared/features/not-found/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/shared/ui/animations/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/shared/ui/footer/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/shared/ui/hero-banner/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/shared/ui/pkg-links/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/shared/utils/icons/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/@apps/hub/shared/utils/router/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/auth/auth-signal/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/auth/jwt-utils/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/myid/auth/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/myid/io/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/myid/ui/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/packages/@spider-baby/mini-state/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/packages/@spider-baby/ssr/storage/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/packages/@spider-baby/theming/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/posts/route-defs-tutorial/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/ui/cards/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/ui/code-samples/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/ui/git/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/ui/notifications/mat-notifications/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/ui/toast/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/ui/ui-kit/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/ui/utils/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/dev-console/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/file-saver/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/firebase/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/forms/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/imgs/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/mat/everything/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/memoization/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/oinw/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/portal/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/routes/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/rxjs/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/seo/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/share/project.json",
+            "type": "UPDATE"
+          },
+          {
+            "path": "libs/utils/testing/project.json",
+            "type": "UPDATE"
+          }
+        ],
+        "ref": "7ad5309808ce5d315c114b56f15ec76a4644fa6a",
         "nextSteps": []
       }
     }
