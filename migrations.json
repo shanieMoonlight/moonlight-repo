@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "update-23-0-0-migrate-create-nodes-v2-import-1"
+      "update-23-1-0-convert-to-flat-config"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -864,8 +864,17 @@
         "type": "successful",
         "name": "update-23-0-0-migrate-create-nodes-v2-import-1",
         "changedFiles": [],
-        "ref": "284c8920df857e264895bf89b1e805e5d1f74322",
+        "ref": "45ad52581f55c8d94c46eb34fef992b1e25b8546",
         "nextSteps": []
+      },
+      "update-23-1-0-convert-to-flat-config": {
+        "type": "successful",
+        "name": "update-23-1-0-convert-to-flat-config",
+        "changedFiles": [],
+        "ref": "a96617fd4ad676e7e159e68837ba7ad94a2de368",
+        "nextSteps": [
+          "Convert these JavaScript-based ESLint configs to flat config manually: functions/.eslintrc.js."
+        ]
       }
     }
   }
