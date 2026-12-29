@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "migrate-jest-configuration-skip-setup-file"
+      "update-23-0-0-migrate-create-nodes-v2-import"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -823,7 +823,14 @@
         "type": "successful",
         "name": "migrate-jest-configuration-skip-setup-file",
         "changedFiles": [],
-        "ref": "6d82a4b6890fd80d29af023272fdb564f766a791",
+        "ref": "b8d8a0269ccd42b54f3f6cbf68494b38c3b15aa0",
+        "nextSteps": []
+      },
+      "update-23-0-0-migrate-create-nodes-v2-import": {
+        "type": "successful",
+        "name": "update-23-0-0-migrate-create-nodes-v2-import",
+        "changedFiles": [],
+        "ref": "38211541d4978feac8bfe190eb783e2275f0a884",
         "nextSteps": []
       }
     }
