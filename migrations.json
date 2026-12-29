@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "23-0-0-rewrite-internal-subpath-imports"
+      "update-23-0-0-migrate-create-nodes-v2-import-2"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -895,7 +895,14 @@
         "type": "successful",
         "name": "23-0-0-rewrite-internal-subpath-imports",
         "changedFiles": [],
-        "ref": "5ad1586241b3e5ba17b28f1bb927c73429471aff",
+        "ref": "e8c587d1f95962dcbd9000c459f106298d0f9e1b",
+        "nextSteps": []
+      },
+      "update-23-0-0-migrate-create-nodes-v2-import-2": {
+        "type": "successful",
+        "name": "update-23-0-0-migrate-create-nodes-v2-import-2",
+        "changedFiles": [],
+        "ref": "6feaa0b387e584a5c011619dff7b9ef43e8a927c",
         "nextSteps": []
       }
     }
