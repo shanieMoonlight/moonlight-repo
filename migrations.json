@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "rewrite-eslint-internal-subpath-imports"
+      "update-23-0-0-migrate-create-nodes-v2-import-1"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -857,7 +857,14 @@
         "type": "successful",
         "name": "rewrite-eslint-internal-subpath-imports",
         "changedFiles": [],
-        "ref": "638f61094a7c3fc60c107b4e45c1b29f8a85b25c",
+        "ref": "efa4235f7504a9533f4e84539660912216f89aed",
+        "nextSteps": []
+      },
+      "update-23-0-0-migrate-create-nodes-v2-import-1": {
+        "type": "successful",
+        "name": "update-23-0-0-migrate-create-nodes-v2-import-1",
+        "changedFiles": [],
+        "ref": "284c8920df857e264895bf89b1e805e5d1f74322",
         "nextSteps": []
       }
     }
