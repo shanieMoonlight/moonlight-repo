@@ -433,6 +433,23 @@
       "subject": "fix(monitor-ci): update skill description and argument parsing"
     },
     "targetVersion": "23",
-    "confirmedPackageUpdates": true
+    "confirmedPackageUpdates": true,
+    "runningMigrations": [
+      "22-6-1-add-claude-worktrees-to-git-ignore"
+    ],
+    "completedMigrations": {
+      "22-6-1-add-claude-worktrees-to-git-ignore": {
+        "type": "successful",
+        "name": "22-6-1-add-claude-worktrees-to-git-ignore",
+        "changedFiles": [
+          {
+            "path": ".gitignore",
+            "type": "UPDATE"
+          }
+        ],
+        "ref": "e4bb30f117528678ac2620a82113e6a749d2a8c0",
+        "nextSteps": []
+      }
+    }
   }
 }
