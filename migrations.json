@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "rewrite-jest-project-generator"
+      "migrate-jest-executor-setup-file"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -809,7 +809,14 @@
         "type": "successful",
         "name": "rewrite-jest-project-generator",
         "changedFiles": [],
-        "ref": "e07041628e1fdab6a0e9ed1930c7490fc3be499c",
+        "ref": "2c6bd15a9b778693b716a50064f3afbf9c7bda37",
+        "nextSteps": []
+      },
+      "migrate-jest-executor-setup-file": {
+        "type": "successful",
+        "name": "migrate-jest-executor-setup-file",
+        "changedFiles": [],
+        "ref": "cc347244b7160644660e0ede6ec4f012a196c84b",
         "nextSteps": []
       }
     }
