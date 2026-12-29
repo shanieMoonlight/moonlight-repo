@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "update-snapshot-guide-link"
+      "rewrite-jest-internal-subpath-imports"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -795,7 +795,14 @@
         "type": "successful",
         "name": "update-snapshot-guide-link",
         "changedFiles": [],
-        "ref": "ccccd1b733d4a9839eec0ee49441988425c3265b",
+        "ref": "c75ad14a8b8c13d3dcdc544ad83d82e3ef3bea44",
+        "nextSteps": []
+      },
+      "rewrite-jest-internal-subpath-imports": {
+        "type": "successful",
+        "name": "rewrite-jest-internal-subpath-imports",
+        "changedFiles": [],
+        "ref": "f0a155c770e7e20db89c5d71beb962a45c4b1f42",
         "nextSteps": []
       }
     }
