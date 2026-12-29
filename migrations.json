@@ -435,7 +435,7 @@
     "targetVersion": "23",
     "confirmedPackageUpdates": true,
     "runningMigrations": [
-      "update-23-1-0-remove-removed-typescript-eslint-extension-rules"
+      "23-0-0-rewrite-internal-subpath-imports"
     ],
     "completedMigrations": {
       "22-6-1-add-claude-worktrees-to-git-ignore": {
@@ -881,7 +881,21 @@
         "type": "successful",
         "name": "update-23-1-0-remove-removed-typescript-eslint-extension-rules",
         "changedFiles": [],
-        "ref": "1f4877e37550d85ff9bdf4153c813ab5142aa952",
+        "ref": "eb21453b2acbce6eef900a0410330c07f8e3c509",
+        "nextSteps": []
+      },
+      "update-23-1-0-migrate-ban-types-rule": {
+        "type": "successful",
+        "name": "update-23-1-0-migrate-ban-types-rule",
+        "changedFiles": [],
+        "ref": "eb21453b2acbce6eef900a0410330c07f8e3c509",
+        "nextSteps": []
+      },
+      "23-0-0-rewrite-internal-subpath-imports": {
+        "type": "successful",
+        "name": "23-0-0-rewrite-internal-subpath-imports",
+        "changedFiles": [],
+        "ref": "5ad1586241b3e5ba17b28f1bb927c73429471aff",
         "nextSteps": []
       }
     }
