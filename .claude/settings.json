@@ -1,15 +1,14 @@
 {
   "extraKnownMarketplaces": {
-    "nx-plugins": {
+    "nx-claude-plugins": {
       "source": {
-        "source": "url",
-        "url": "https://raw.githubusercontent.com/nrwl/nx-ai-agents-config/main/plugins/.claude-plugin/marketplace.json"
+        "source": "github",
+        "repo": "nrwl/nx-ai-agents-config"
       }
     }
   },
   "enabledPlugins": {
-    "nx@nx-claude-plugins": false,
-    "nx@nx-plugins": true
+    "nx@nx-claude-plugins": true
   },
   "sandbox": {
     "filesystem": {
