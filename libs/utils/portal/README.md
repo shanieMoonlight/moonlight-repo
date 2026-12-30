@@ -22,10 +22,10 @@ npm install @spider-baby/utils-portal
 
 ```json
 {
-    "@angular/common": "^17.3.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || >=21.0.0",
-    "@angular/core": "^17.3.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || >=21.0.0",
-    "@angular/cdk": "^17.3.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || >=21.0.0",
-    "rxjs": "^7.4.0 || ~7.5.0 || ~7.6.0 || >=7.8.0"
+    "@angular/common": "^17.3.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^17.3.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0",
+    "@angular/cdk": "^17.3.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0",
+    "rxjs": "^7.4.0 || ~7.5.0 || ~7.6.0 || ~7.8.0"
 }
 ```
 
@@ -323,14 +323,14 @@ The library includes `SbPortalBridgeService` for advanced portal management, tho
 
 ## Browser Support
 
-- Angular 17.3+
+- Angular 17.3 through 22
 - Modern browsers (ES2022+)
 - SSR/Universal support
 
 ## Development
 
 This library is built with:
-- Angular 19
+- Angular 22
 - Angular CDK Portal
 - Signal-based reactivity
 - OnPush change detection

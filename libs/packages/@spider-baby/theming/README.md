@@ -734,7 +734,7 @@ Each of these palettes also has the full range of tone variables from 0-100, fol
 <!-- Due to npm's peer dependency resolution algorithm, you must install Angular Material and CDK versions that match your application's Angular version before installing this package. This is because: -->
 
 1. Angular Material and CDK require exact Angular version alignment
-2. When npm encounters a range of compatible versions like `"17.x || 18.x || 19.x"`, it tends to select the newest version  (like the settings in this package)
+2. When npm encounters a range of compatible versions like `"17.x || 18.x || 19.x || 20.x || 21.x || 22.x"`, it tends to select the newest version (like the settings in this package)
 3. This can lead to conflicts when the newest Material/CDK version requires a newer Angular version than what's in your project
 
 ### Step 1: Install matching Angular Material/CDK versions
@@ -753,6 +753,15 @@ npm install @angular/material@18 @angular/cdk@18
 
 # For Angular 19
 npm install @angular/material@19 @angular/cdk@19
+
+# For Angular 20
+npm install @angular/material@20 @angular/cdk@20
+
+# For Angular 21
+npm install @angular/material@21 @angular/cdk@21
+
+# For Angular 22
+npm install @angular/material@22 @angular/cdk@22
 ```
 
 ### Step 2: Install @spider-baby/material-theming

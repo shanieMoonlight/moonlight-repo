@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@spider-baby/auth-signal.svg)](https://www.npmjs.com/package/@spider-baby/auth-signal)
 [![license](https://img.shields.io/npm/l/@spider-baby/auth-signal.svg)](LICENSE)
-[![Angular](https://img.shields.io/badge/Angular-12%2B-red.svg)](https://angular.io/)
+[![Angular](https://img.shields.io/badge/Angular-17--22-red.svg)](https://angular.io/)
 
 A powerful Angular library that converts JWT tokens into reactive Angular signals, making it easy to build authentication-aware applications with automatic token expiry handling, type-safe claim access, and seamless integration with Angular's signal-based architecture.
 
@@ -349,8 +349,8 @@ isTokenStillValid(): boolean;
 
 ## Requirements
 
-- Angular 16+ (signals support)
-- TypeScript 4.7+
+- Angular 17 through 22 (signals support)
+- A TypeScript version supported by your selected Angular version
 - Peer dependencies:
   - `@angular/core`
   - `@angular/common`

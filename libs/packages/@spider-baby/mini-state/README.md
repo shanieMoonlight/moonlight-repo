@@ -4,7 +4,7 @@ A lightweight, reactive state management library for Angular applications that s
 
 [![npm version](https://img.shields.io/npm/v/@spider-baby/mini-state.svg)](https://www.npmjs.com/package/@spider-baby/mini-state)
 [![license](https://img.shields.io/npm/l/@spider-baby/mini-state.svg)](LICENSE)
-[![Angular Compatibility](https://img.shields.io/badge/Angular-18%2B-brightgreen)](https://www.npmjs.com/package/@spider-baby/mini-state)
+[![Angular Compatibility](https://img.shields.io/badge/Angular-18--22-brightgreen)](https://www.npmjs.com/package/@spider-baby/mini-state)
 
 ## Overview
 
@@ -23,7 +23,7 @@ Perfect for when NgRx feels like overkill but you still want clean, reactive pat
 npm install @spider-baby/mini-state
 ```
 
-Compatible with Angular 18 and 19.
+Compatible with Angular 18 through 22.
 
 ## Key Features
 
