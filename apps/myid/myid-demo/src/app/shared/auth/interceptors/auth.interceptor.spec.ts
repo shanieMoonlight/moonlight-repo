@@ -31,7 +31,7 @@ describe('myIdDemoAuthInterceptorFn', () => {
 
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         { provide: LoginService, useValue: loginServiceMock },
         { provide: Router, useValue: routerMock },

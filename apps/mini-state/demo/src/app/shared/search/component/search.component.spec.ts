@@ -12,7 +12,7 @@ describe('SearchComponent', () => {
     await TestBed.configureTestingModule({
       imports: [SearchComponent],
       providers:[
-        provideHttpClient(withXhr()), // Provide HttpClient
+        provideHttpClient(), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         SearchService]
     }).compileComponents();

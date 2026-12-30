@@ -24,7 +24,7 @@ import { THEME_CONFIG } from './config/app-theme.config';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
-    provideHttpClient(withXhr()),
+    provideHttpClient(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes, withComponentInputBinding()),
     provideRouter(

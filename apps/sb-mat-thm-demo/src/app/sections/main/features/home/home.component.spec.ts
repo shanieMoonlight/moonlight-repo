@@ -71,7 +71,7 @@ describe('MainHomeComponent', () => {
         { provide: SeoService, useValue: mockSeoService },
         { provide: StructuredDataService, useValue: mockStructuredDataService },
         UrlUtilsService,
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         {
           provide: HIGHLIGHT_OPTIONS,

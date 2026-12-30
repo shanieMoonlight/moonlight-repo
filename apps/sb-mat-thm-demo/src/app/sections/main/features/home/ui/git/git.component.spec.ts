@@ -31,7 +31,7 @@ describe('GitComponent', () => {
       ],
       providers: [
         IconsService,
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
       ],
     }).compileComponents();

@@ -34,7 +34,7 @@ describe('ABaseHttpService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: MyIdIoLoggerService, useValue: logger },
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
       ],
     });

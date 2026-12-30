@@ -43,7 +43,7 @@ describe('MainHomeComponent', () => {
       ],
       providers: [
         IconsService,
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         { provide: SeoConfigService, useValue: mockSeoConfig } // Assuming SeoConfigService just provides SeoConfig
       ],

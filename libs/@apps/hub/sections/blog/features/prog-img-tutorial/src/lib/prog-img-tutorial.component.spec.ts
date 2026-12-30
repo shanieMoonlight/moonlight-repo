@@ -58,7 +58,7 @@ describe('HubBlogProgImgTutorialComponent', () => {
     await TestBed.configureTestingModule({
       imports: [HubBlogProgImgTutorialComponent, RouterModule.forRoot([])],
       providers: [
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         IconsService,
         LocalFileDownloadServiceService,

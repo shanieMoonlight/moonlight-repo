@@ -35,7 +35,7 @@ describe('DownloadSetupFilesService', () => {
       // Use providers for standalone approach
       providers: [
         DownloadSetupFilesService,
-        provideHttpClient(withXhr()), // Provide HttpClient
+        provideHttpClient(), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         { provide: FileDownloadService, useClass: MockFileDownloadService },
       ],

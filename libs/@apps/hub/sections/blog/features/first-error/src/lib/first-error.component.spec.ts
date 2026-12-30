@@ -51,7 +51,7 @@ describe('HubBlogFirstErrorComponent', () => {
     await TestBed.configureTestingModule({
       imports: [HubBlogFirstErrorComponent],
       providers: [
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         { provide: ActivatedRoute, useValue: mockActRoute },
         { provide: SeoConfigService, useValue: mockSeoConfig },

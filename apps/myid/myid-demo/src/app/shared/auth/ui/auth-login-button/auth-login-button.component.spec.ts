@@ -34,7 +34,7 @@ describe('AuthLoginButtonComponent', () => {
     await TestBed.configureTestingModule({
       imports: [SbAuthLoginButtonComponent],
           providers: [
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         { provide: MyIdRouter, useValue: mockRouter },
         { provide: ActivatedRoute, useValue: mockActRoute }

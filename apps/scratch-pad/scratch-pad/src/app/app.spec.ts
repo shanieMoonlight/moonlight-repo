@@ -9,7 +9,7 @@ describe('App', () => {
     await TestBed.configureTestingModule({
       imports: [App, RouterModule.forRoot([])],
       providers: [
-        provideHttpClient(withXhr()), // Provide HttpClient
+        provideHttpClient(), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         ],
     }).compileComponents();

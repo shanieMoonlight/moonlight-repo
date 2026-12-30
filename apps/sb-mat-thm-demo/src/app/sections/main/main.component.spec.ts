@@ -30,7 +30,7 @@ describe('MainComponent', () => {
       providers: [
         IconsService,
         FirebaseUtilsService,
-        provideHttpClient(withXhr()), // Provide HttpClient
+        provideHttpClient(), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         // Provide the mock Analytics service
         { provide: Analytics, useValue: mockAnalytics },

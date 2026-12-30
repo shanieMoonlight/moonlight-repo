@@ -62,7 +62,7 @@ describe('HubHubHomeComponent', () => {
     await TestBed.configureTestingModule({
       imports: [SbHubBlogHomeComponent, RouterModule.forRoot([])],
       providers: [
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         { provide: SeoConfigService, useValue: mockSeoConfig },
         { provide: SeoService, useValue: mockSeoService },

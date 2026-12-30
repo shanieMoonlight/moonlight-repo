@@ -26,7 +26,7 @@ describe('LocalDownloadServiceTsService', () => {
         // HttpClientTestingModule
       ],
       providers: [
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         LocalFileDownloadServiceService,
         { provide: FileDownloadService, useValue: mockFileDownloadService }

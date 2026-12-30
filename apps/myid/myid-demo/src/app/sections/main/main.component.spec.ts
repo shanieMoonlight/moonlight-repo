@@ -67,7 +67,7 @@ describe('MainComponent', () => {
     await TestBed.configureTestingModule({
       imports: [MainComponent, RouterModule.forRoot([])],
       providers: [IconsService,
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         { provide: SeoConfigService, useValue: mockSeoConfig },
         { provide: SeoService, useValue: mockSeoService },

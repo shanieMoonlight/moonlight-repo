@@ -16,7 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(
       withEventReplay(), withNoIncrementalHydration()
     ),
-    provideHttpClient(withXhr()),
+    provideHttpClient(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes,
       // Use withInMemoryScrolling for scroll options

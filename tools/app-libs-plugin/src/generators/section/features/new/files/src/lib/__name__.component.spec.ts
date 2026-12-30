@@ -58,7 +58,7 @@ describe('<%= componentClassName %>', () => {
       imports: [<%= componentClassName %>, RouterModule.forRoot([])],
       providers: [
         IconsService,
-        provideHttpClient(withXhr()),
+        provideHttpClient(),
         provideHttpClientTesting(),
         { provide: SeoConfigService, useValue: mockSeoConfig },
         { provide: SeoService, useValue: mockSeoService },

@@ -13,7 +13,7 @@ describe('OauthComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ScratchpadComponent],
       providers:[
-        provideHttpClient(withXhr()), // Provide HttpClient
+        provideHttpClient(), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         SocialAuthSetup.provideSocialLoginConfig(),
         AccountIoService
