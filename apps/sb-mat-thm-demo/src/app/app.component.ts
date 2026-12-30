@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { devConsole } from '@spider-baby/dev-console';
 import { PerformanceService, SeoService, StructuredDataService } from '@spider-baby/utils-seo';
@@ -11,6 +11,7 @@ import { filter } from 'rxjs/operators';
   template: `
     <router-outlet />
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `    
  :host {
    display: block;

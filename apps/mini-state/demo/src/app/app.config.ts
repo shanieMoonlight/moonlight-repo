@@ -1,6 +1,6 @@
 // <reference path="../../../../../types/highlight.d.ts" />
 import { ApplicationConfig, provideZoneChangeDetection, isDevMode } from '@angular/core';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { MaterialThemingSetup } from '@spider-baby/material-theming/config';
@@ -9,14 +9,14 @@ import { appRoutes } from './app.routes';
 import { THEME_CONFIG } from './config/app-theme.config';
 import { SEO_CONFIG } from './config/seo.config';
 import { SeoSetup } from '@spider-baby/utils-seo/config';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideClientHydration(
-      withEventReplay()
+      withEventReplay(), withNoIncrementalHydration()
     ),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes,
       // Use withInMemoryScrolling for scroll options

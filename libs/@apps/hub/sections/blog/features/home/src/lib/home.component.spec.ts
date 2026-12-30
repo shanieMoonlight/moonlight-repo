@@ -10,7 +10,7 @@ import {
   UrlUtilsService,
 } from '@spider-baby/utils-seo';
 import { SeoConfig, SeoConfigService } from '@spider-baby/utils-seo/config';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 // Create a mock SwUpdate service
 const mockSwUpdate = {
@@ -62,7 +62,7 @@ describe('HubHubHomeComponent', () => {
     await TestBed.configureTestingModule({
       imports: [SbHubBlogHomeComponent, RouterModule.forRoot([])],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: SeoConfigService, useValue: mockSeoConfig },
         { provide: SeoService, useValue: mockSeoService },

@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { MatIconTestingModule } from '@angular/material/icon/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { SeoConfig, SeoConfigService } from '@spider-baby/utils-seo/config';
 
 const mockSeoConfig: SeoConfig = SeoConfig.create({
@@ -43,7 +43,7 @@ describe('MainHomeComponent', () => {
       ],
       providers: [
         IconsService,
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: SeoConfigService, useValue: mockSeoConfig } // Assuming SeoConfigService just provides SeoConfig
       ],

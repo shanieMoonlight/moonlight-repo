@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { SbClickOutsideDirective } from './click-outside.directive';
@@ -9,6 +9,7 @@ import { SbClickOutsideDirective } from './click-outside.directive';
     <div id="outside">Outside</div>
   `,
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SbClickOutsideDirective]
 })
 class TestHostComponent {

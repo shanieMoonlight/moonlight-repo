@@ -1,16 +1,21 @@
 import { libraryGenerator } from '@nx/angular/generators';
 import { Schema } from '@nx/angular/src/generators/library/schema';
 import { formatFiles, generateFiles, names, Tree } from '@nx/devkit';
-import { determineProjectNameAndRootOptions } from '@nx/devkit/src/generators/project-name-and-root-utils';
-import { GeneratorUtils, getDefaultLibraryOptions } from "@spider-baby/generators-utils";
+import { determineProjectNameAndRootOptions } from '@nx/devkit/internal';
+import {
+  GeneratorUtils,
+  getDefaultLibraryOptions,
+} from '@spider-baby/generators-utils';
 import * as path from 'path';
-import { LibraryGeneratorGeneratorSchema, NoramlizedLibraryGeneratorGeneratorSchema } from './schema';
+import {
+  LibraryGeneratorGeneratorSchema,
+  NoramlizedLibraryGeneratorGeneratorSchema,
+} from './schema';
 
 //----------------------------//
 
 function sanitizeCompnentName(componentName?: string): string {
-  if (!componentName)
-    return ''
+  if (!componentName) return '';
   // Remove 'component' (case-insensitive, global)
   const result = componentName.replace(/component/gi, '');
 
@@ -22,27 +27,28 @@ function sanitizeCompnentName(componentName?: string): string {
   // The 'g' flag ensures that if the string consists only of non-alphanumeric characters,
   // it will be entirely replaced by an empty string.
   return result.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, '');
-
 }
 
 //----------------------------//
 
-function normalizeOptions(options: LibraryGeneratorGeneratorSchema): NoramlizedLibraryGeneratorGeneratorSchema {
-
+function normalizeOptions(
+  options: LibraryGeneratorGeneratorSchema,
+): NoramlizedLibraryGeneratorGeneratorSchema {
   const sanitizedComponentName = sanitizeCompnentName(options.componentName);
   const componentNameOptions = names(sanitizedComponentName);
 
   const prefix = options.prefix || 'sb';
   const prefixOptions = names(prefix);
-  const componentFileName = componentNameOptions.fileName.replace(`${prefix}-`, ''); //Don't use the prefix in the file name
+  const componentFileName = componentNameOptions.fileName.replace(
+    `${prefix}-`,
+    '',
+  ); //Don't use the prefix in the file name
   console.log(`componentNameOptions.fileName:`, componentNameOptions.fileName);
   console.log(`componentFileName:`, componentFileName);
-  
-  
-  const selectorSuffix =`${prefix}-${componentFileName}`;
+
+  const selectorSuffix = `${prefix}-${componentFileName}`;
 
   const componentClassName = `${prefixOptions.className}${componentNameOptions.className}Component`;
-
 
   return {
     ...options,
@@ -54,16 +60,15 @@ function normalizeOptions(options: LibraryGeneratorGeneratorSchema): NoramlizedL
     componentName: sanitizedComponentName,
     prefix: prefix,
     componentSelector: `${selectorSuffix}`,
-  }
-
+  };
 }
-
 
 //----------------------------//
 
-function getLibraryOptions(options: NoramlizedLibraryGeneratorGeneratorSchema): Schema {
-
-  const defaultOptions = getDefaultLibraryOptions()
+function getLibraryOptions(
+  options: NoramlizedLibraryGeneratorGeneratorSchema,
+): Schema {
+  const defaultOptions = getDefaultLibraryOptions();
   return {
     ...defaultOptions,
     ...options,
@@ -71,33 +76,41 @@ function getLibraryOptions(options: NoramlizedLibraryGeneratorGeneratorSchema): 
     importPath: options.importPath,
     prefix: options.prefix,
   };
-
 }
 
 //----------------------------//
 
 export async function libraryGeneratorGenerator(
   tree: Tree,
-  options: LibraryGeneratorGeneratorSchema
-) {  
-  
-  const normalizedOptions = normalizeOptions(options)
+  options: LibraryGeneratorGeneratorSchema,
+) {
+  const normalizedOptions = normalizeOptions(options);
   const libraryOptions = getLibraryOptions(normalizedOptions);
-  
-  const nameAndRootOptions = await determineProjectNameAndRootOptions(tree, { ...normalizedOptions, projectType: 'library' });
+
+  const nameAndRootOptions = await determineProjectNameAndRootOptions(tree, {
+    ...normalizedOptions,
+    projectType: 'library',
+  });
   const projectRoot = nameAndRootOptions.projectRoot;
   const libraryName = normalizedOptions.name;
-  
 
   await libraryGenerator(tree, libraryOptions);
   if (options.componentName) {
-    generateFiles(tree, path.join(__dirname, 'files'), projectRoot, normalizedOptions);
+    generateFiles(
+      tree,
+      path.join(__dirname, 'files'),
+      projectRoot,
+      normalizedOptions,
+    );
     await formatFiles(tree);
   }
-  
-  GeneratorUtils.removeDefaultLibraryComponentFiles(tree, projectRoot, libraryName);
-  GeneratorUtils.addCustomEslintRules(tree, projectRoot)
 
+  GeneratorUtils.removeDefaultLibraryComponentFiles(
+    tree,
+    projectRoot,
+    libraryName,
+  );
+  GeneratorUtils.addCustomEslintRules(tree, projectRoot);
 }
 
 //##############################################//

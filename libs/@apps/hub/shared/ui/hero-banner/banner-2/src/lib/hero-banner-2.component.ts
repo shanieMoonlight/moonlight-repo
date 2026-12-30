@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, input, TemplateRef } from '@angular/core';
+import { Component, computed, inject, input, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { MatEverythingModule } from '@spider-baby/material-theming/utils';
 import { HubAppImages, HubAppSvgs } from '@sb-hub/core-config/images';
@@ -23,6 +23,7 @@ const defaultSmallToLargeImgFn = ProgImgLoaderFunctions.replaceSegment('placehol
   ],
   templateUrl: './hero-banner-2.component.html',
   styleUrl: './hero-banner-2.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host:{
     '[style.--canvas-opacity]': 'canvasOpacity()'
   }

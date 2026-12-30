@@ -1,5 +1,5 @@
 // filepath: apps/mini-state/demo/src/app/sections/main/ui/hero-banner/hero-banner.component.ts
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
@@ -29,6 +29,7 @@ import { RouterModule } from '@angular/router';
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     :host {
       display: block;

@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, TemplateRef } from "@angular/core";
+import { Component, input, TemplateRef, ChangeDetectionStrategy } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 import {MatFormFieldModule} from '@angular/material/form-field';
 
@@ -18,6 +18,7 @@ import {MatFormFieldModule} from '@angular/material/form-field';
         }
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     :host {
       display: block;

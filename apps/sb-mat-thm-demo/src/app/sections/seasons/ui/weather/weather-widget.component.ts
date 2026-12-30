@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
@@ -38,6 +38,7 @@ import { MatDividerModule } from '@angular/material/divider';
       </div>
     </mat-card>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .weather-card {
       width: 100%;

@@ -1,10 +1,16 @@
-import { } from '@nx/angular';
+import {} from '@nx/angular';
 import { libraryGenerator } from '@nx/angular/generators';
 import { generateFiles, Tree } from '@nx/devkit';
-import { determineProjectNameAndRootOptions } from '@nx/devkit/src/generators/project-name-and-root-utils';
-import { } from '@nx/js';
-import { GeneratorUtils, getDefaultLibraryOptions } from "@spider-baby/generators-utils";
-import { NoramlizedSectionGeneratorSchema, SectionGeneratorSchema } from '../../@shared/schema/schema';
+import { determineProjectNameAndRootOptions } from '@nx/devkit/internal';
+import {} from '@nx/js';
+import {
+  GeneratorUtils,
+  getDefaultLibraryOptions,
+} from '@spider-baby/generators-utils';
+import {
+  NoramlizedSectionGeneratorSchema,
+  SectionGeneratorSchema,
+} from '../../@shared/schema/schema';
 import { EntryPointRoutesUtils } from '../../@shared/utils/entry-point-routes-utils';
 import { LibrarySettings } from '../../@shared/utils/options/lib-settings';
 import { OptionsUtils } from '../../@shared/utils/options/options-utils';
@@ -13,43 +19,49 @@ import path = require('path');
 
 //##############################################//
 
-
-function getLibrarySettings(options: NoramlizedSectionGeneratorSchema): LibrarySettings {
+function getLibrarySettings(
+  options: NoramlizedSectionGeneratorSchema,
+): LibrarySettings {
   return {
     directory: PathUtils.combine(options.sectionRoot, '@entry-point'),
     importPath: PathUtils.combine(options.importPrefix, 'entry-point'),
-    libraryName: options.libraryNamePrefix + '-entry-point'
-  }
+    libraryName: options.libraryNamePrefix + '-entry-point',
+  };
 }
 
 //------------------------------//
 
-function updateParentEntryPointRoutes(tree: Tree, options: NoramlizedSectionGeneratorSchema) {
-
+function updateParentEntryPointRoutes(
+  tree: Tree,
+  options: NoramlizedSectionGeneratorSchema,
+) {
   const parentEntryPoint = options.parentEntryPoint;
-  if (!parentEntryPoint)
-    return;
+  if (!parentEntryPoint) return;
 
   const importPath = PathUtils.combine(options.importPrefix, 'entry-point');
   const routeDefsClassName = `${options.sectionClassNamePrefix}Routes`;
   const importStatement = `import { ${routeDefsClassName} } from '${importPath}';`;
 
-
   const routesArrayElement = `...${options.sectionClassNamePrefix}Routes(),`;
 
-  const updatedContent = EntryPointRoutesUtils.findFileAddToRoutesArray(tree, parentEntryPoint, importStatement, routesArrayElement);
+  const updatedContent = EntryPointRoutesUtils.findFileAddToRoutesArray(
+    tree,
+    parentEntryPoint,
+    importStatement,
+    routesArrayElement,
+  );
 
   console.log(`updatedContent:`, updatedContent);
-
 }
-
 
 //------------------------------//
 
-async function generateEntryPointLibrary(tree: Tree, options: NoramlizedSectionGeneratorSchema): Promise<LibrarySettings> {
-
+async function generateEntryPointLibrary(
+  tree: Tree,
+  options: NoramlizedSectionGeneratorSchema,
+): Promise<LibrarySettings> {
   const librarySettings = getLibrarySettings(options);
-  const defaultOptions = getDefaultLibraryOptions()
+  const defaultOptions = getDefaultLibraryOptions();
 
   const libOptions = {
     ...defaultOptions,
@@ -57,29 +69,38 @@ async function generateEntryPointLibrary(tree: Tree, options: NoramlizedSectionG
     directory: librarySettings.directory,
     importPath: librarySettings.importPath,
     name: librarySettings.libraryName,
-  }
+  };
 
   await libraryGenerator(tree, libOptions);
 
-
   // Clean up unwanted component files
-  GeneratorUtils.removeDefaultLibraryComponentFiles(tree, librarySettings.directory, librarySettings.libraryName);
+  GeneratorUtils.removeDefaultLibraryComponentFiles(
+    tree,
+    librarySettings.directory,
+    librarySettings.libraryName,
+  );
   GeneratorUtils.addCustomEslintRules(tree, librarySettings.directory);
-
-
 
   return librarySettings;
 }
 
 //------------------------------//
 
-export async function sectionEntryPointGenerator(tree: Tree, options: SectionGeneratorSchema) {
-
-  const normalizedOptions = await OptionsUtils.normalizeOptionsAsync(tree, options);
+export async function sectionEntryPointGenerator(
+  tree: Tree,
+  options: SectionGeneratorSchema,
+) {
+  const normalizedOptions = await OptionsUtils.normalizeOptionsAsync(
+    tree,
+    options,
+  );
 
   console.log(`Generating EntryPoint:`, normalizedOptions);
 
-  const nameAndRootOptions = await determineProjectNameAndRootOptions(tree, { ...normalizedOptions, projectType: 'library' });
+  const nameAndRootOptions = await determineProjectNameAndRootOptions(tree, {
+    ...normalizedOptions,
+    projectType: 'library',
+  });
   const sectionRoot = nameAndRootOptions.projectRoot;
 
   const libSettings = await generateEntryPointLibrary(tree, normalizedOptions);
@@ -87,8 +108,12 @@ export async function sectionEntryPointGenerator(tree: Tree, options: SectionGen
 
   updateParentEntryPointRoutes(tree, normalizedOptions);
 
-  generateFiles(tree, path.join(__dirname, 'files'), sectionRoot, normalizedOptions);
-
+  generateFiles(
+    tree,
+    path.join(__dirname, 'files'),
+    sectionRoot,
+    normalizedOptions,
+  );
 
   // await formatFiles(tree);
 }
@@ -96,13 +121,11 @@ export async function sectionEntryPointGenerator(tree: Tree, options: SectionGen
 //##############################################//
 
 export {
-  generateEntryPointLibrary, getLibrarySettings,
-  updateParentEntryPointRoutes
+  generateEntryPointLibrary,
+  getLibrarySettings,
+  updateParentEntryPointRoutes,
 };
 
 export default sectionEntryPointGenerator;
 
 //##############################################//
-
-
-

@@ -1,5 +1,5 @@
 // Create: apps/myid/myid-demo/src/app/shared/ui/svg-renderer/svg-renderer.component.ts
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
@@ -11,6 +11,7 @@ import { DomSanitizer } from '@angular/platform-browser';
         [innerHTML]="_sanitizedSvg()" 
         [class]="cssClass()">
     </div>`,
+    changeDetection: ChangeDetectionStrategy.Eager,
     styles: [`
     :host {
         display: inline-block;

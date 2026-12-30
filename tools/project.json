@@ -16,13 +16,6 @@
         "format": ["cjs"],
         "generatePackageJson": true
       }
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "tools/jest.config.ts"
-      }
     }
   }
 }

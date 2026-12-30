@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatEverythingModule } from '@spider-baby/material-theming/utils';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { FileDownloadService } from '@spider-baby/utils-file-saver';
@@ -25,6 +25,7 @@ import { FileDownloadService } from '@spider-baby/utils-file-saver';
       </mat-dialog-actions>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .dialog-content {

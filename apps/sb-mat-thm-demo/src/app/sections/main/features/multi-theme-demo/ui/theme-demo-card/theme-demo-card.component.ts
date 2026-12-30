@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, ElementRef, inject, input, OnInit } from '@angular/core';
+import { Component, computed, DestroyRef, ElementRef, inject, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -52,6 +52,7 @@ export interface ThemeDemoConfig {
   ],
   templateUrl: './theme-demo-card.component.html',
   styleUrl: './theme-demo-card.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     // '[style.borderColor]': '_currentTheme().primaryColor'
   },

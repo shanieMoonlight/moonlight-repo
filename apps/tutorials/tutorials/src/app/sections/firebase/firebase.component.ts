@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { SbDarkModeToggleMatComponent, SbThemePickerMatComponent } from '@spider-baby/material-theming/components';
 import { MatEverythingModule } from '@spider-baby/material-theming/utils';
@@ -16,6 +16,7 @@ import { IconsService } from './utils/icons/icons.service';
   providers: [],
   selector: 'sb-firebase-root',
   templateUrl: './firebase.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './firebase.component.scss',
 })
 export class FirebaseComponent {

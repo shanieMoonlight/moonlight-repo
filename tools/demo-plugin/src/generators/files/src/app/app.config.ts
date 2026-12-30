@@ -1,6 +1,6 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 import { MaterialThemingSetup } from '@spider-baby/material-theming/config';
 import { SeoSetup } from '@spider-baby/utils-seo/config';
@@ -12,9 +12,9 @@ import { SEO_CONFIG } from './config/seo.config';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideClientHydration(
-      withEventReplay()
+      withEventReplay(), withNoIncrementalHydration()
     ),
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes),
     provideRouter(appRoutes,

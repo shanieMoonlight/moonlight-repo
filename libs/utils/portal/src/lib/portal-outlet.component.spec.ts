@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { By } from '@angular/platform-browser';
 
@@ -10,6 +10,7 @@ import { DEFAULT_NAME } from './portal-constants';
 // Simple test component to use with ComponentPortal
 @Component({
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div class="test-portal-content">Test Portal Content</div>`
 })
 class TestPortalComponent {}
@@ -17,6 +18,7 @@ class TestPortalComponent {}
 // Another test component for testing multiple portals
 @Component({
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div class="second-portal-content">Second Portal Content</div>`
 })
 class SecondTestPortalComponent {}
@@ -25,6 +27,7 @@ class SecondTestPortalComponent {}
 @Component({
   standalone: true,
   imports: [SbPortalOutletComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<sb-portal-outlet [name]="portalName()"></sb-portal-outlet>`
 })
 class TestHostComponent {

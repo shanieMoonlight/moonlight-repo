@@ -36,14 +36,6 @@
           }
         ]
       }
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "tools/swagger-codegen-plugin/jest.config.ts",
-        "tsConfig": "tools/swagger-codegen-plugin/tsconfig.spec.json"
-      }
     }
   }
 }

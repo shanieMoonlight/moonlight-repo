@@ -1,7 +1,7 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { appRoutes } from './app.routes';
-import { provideClientHydration, withEventReplay, } from '@angular/platform-browser';
+import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
 import { SeoSetup } from '@spider-baby/utils-seo/config';
 import { SEO_CONFIG } from './config/seo.config';
 import { MaterialThemingSetup } from '@spider-baby/material-theming/config';
@@ -10,7 +10,7 @@ import { THEME_CONFIG } from './config/app-theme.config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideClientHydration(withEventReplay()),
+    provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(appRoutes),
     SeoSetup.provideSeoModule(SEO_CONFIG),

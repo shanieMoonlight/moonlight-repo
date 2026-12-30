@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, TemplateRef, ViewChild } from '@angular/core';
+import { Component, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AbstractControl, FormControl, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -15,6 +15,7 @@ import { FirstErrorMatComponent } from './first-error-mat.component';
     </ng-template>
   `,
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FirstErrorMatComponent, NgTemplateOutlet, MatFormFieldModule]
 })
 class TestHostComponent {

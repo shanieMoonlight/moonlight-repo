@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatButtonModule } from '@angular/material/button';
@@ -71,7 +71,7 @@ describe('MainHomeComponent', () => {
         { provide: SeoService, useValue: mockSeoService },
         { provide: StructuredDataService, useValue: mockStructuredDataService },
         UrlUtilsService,
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         {
           provide: HIGHLIGHT_OPTIONS,

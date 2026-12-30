@@ -1,4 +1,4 @@
-import { Component, DebugElement, inject } from '@angular/core';
+import { Component, DebugElement, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -10,6 +10,7 @@ import { FormUtility } from '../../form-utility';
 @Component({
     standalone: true,
     imports: [ReactiveFormsModule, FirstErrorDirective],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <form [formGroup]="testForm" 
           [sbFormControlFirstError]="testForm"
@@ -45,6 +46,7 @@ class TestHostComponent {
 @Component({
         standalone: true,
         imports: [ReactiveFormsModule, FirstErrorDirective],
+        changeDetection: ChangeDetectionStrategy.Eager,
         template: `
         <form [formGroup]="testForm" [sbFormControlFirstError]="testForm" data-testid="dynamic-form">
             <input formControlName="email" data-testid="dynamic-email-input">
@@ -69,6 +71,7 @@ class DynamicVisibilityHostComponent {
     @Component({
         standalone: true,
         imports: [ReactiveFormsModule, FirstErrorDirective],
+        changeDetection: ChangeDetectionStrategy.Eager,
         template: `
         <form [formGroup]="testForm" [sbFormControlFirstError]="testForm" data-testid="array-form">
             <div formArrayName="aliases">
@@ -101,6 +104,7 @@ class DynamicVisibilityHostComponent {
 @Component({
     standalone: true,
     imports: [ReactiveFormsModule, FirstErrorDirective],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <form [formGroup]="testForm" [sbFormControlFirstError]="testForm" data-testid="array-formcontrol-form">
         <div formArrayName="aliases">

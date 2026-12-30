@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FirstErrorMatComponent } from './first-error-mat.component';
 import { AbstractControl, FormControl, Validators } from '@angular/forms';
-import { TemplateRef, Component, ViewChild } from '@angular/core';
+import { TemplateRef, Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { NgTemplateOutlet } from '@angular/common';
 
@@ -14,6 +14,7 @@ import { NgTemplateOutlet } from '@angular/common';
     </ng-template>
   `,
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FirstErrorMatComponent, NgTemplateOutlet, MatFormFieldModule]
 })
 class HostComponent {

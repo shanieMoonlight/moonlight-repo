@@ -1,5 +1,5 @@
 
-import { Component, inject, OnDestroy, OnInit, DOCUMENT } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { HubBlogNavbarComponent } from '@sb-hub/sections-blog/ui-nav';
 import { IconsService } from '@sb-hub/shared-utils/icons';
@@ -17,6 +17,7 @@ import { SeoService } from '@spider-baby/utils-seo';
   providers: [],
   selector: 'sb-hub-blog-root',
   templateUrl: './blog.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './blog.component.scss',
 })
 export class HubBlogComponent implements OnInit, OnDestroy {

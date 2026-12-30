@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MatEverythingModule } from '@spider-baby/material-theming/utils';
 
@@ -7,6 +7,7 @@ import { MatEverythingModule } from '@spider-baby/material-theming/utils';
   standalone: true,
   imports: [MatEverythingModule, RouterModule],
   templateUrl: './hero-banner.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './hero-banner.component.scss',
 })
 export class HubHeroBannerComponent {

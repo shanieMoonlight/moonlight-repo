@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnDestroy, OnInit, DOCUMENT } from '@angular/core';
+import { Component, computed, inject, OnDestroy, OnInit, DOCUMENT, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {  SbDarkModeToggleMatComponent,  SbThemePickerMatComponent,} from '@spider-baby/material-theming/components';
 import { ServiceWorkerUpdateMatComponent } from '@spider-baby/utils-seo/sw-updater-mat';
@@ -20,6 +20,7 @@ import { HubAppRouteDefs } from '@sb-hub/app/route-definitions';
   providers: [],
   selector: 'hub-main-root',
   templateUrl: './main.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './main.component.scss',
 })
 export class HubMainComponent implements OnInit, OnDestroy{

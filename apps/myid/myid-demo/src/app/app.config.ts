@@ -1,6 +1,6 @@
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, isDevMode, provideZoneChangeDetection } from '@angular/core';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { provideClientHydration, withEventReplay, withNoIncrementalHydration } from '@angular/platform-browser';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig, withViewTransitions } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
@@ -19,7 +19,7 @@ import { SocialAuthSetupFactory } from './config/oauth.config.factory';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideClientHydration(
-      withEventReplay()
+      withEventReplay(), withNoIncrementalHydration()
     ),
     provideHttpClient(
       withFetch(),

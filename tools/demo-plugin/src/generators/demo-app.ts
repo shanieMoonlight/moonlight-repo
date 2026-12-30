@@ -1,19 +1,21 @@
-import { } from '@nx/angular';
+import {} from '@nx/angular';
 import { applicationGenerator } from '@nx/angular/generators';
 import { formatFiles, generateFiles, names, Tree } from '@nx/devkit';
-import { determineProjectNameAndRootOptions } from '@nx/devkit/src/generators/project-name-and-root-utils';
-import { } from '@nx/js';
+import { determineProjectNameAndRootOptions } from '@nx/devkit/internal';
+import {} from '@nx/js';
 import { execSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
-import { DemoAppGeneratorSchema, NoramlizedDemoAppGeneratorSchema } from './schema';
+import {
+  DemoAppGeneratorSchema,
+  NoramlizedDemoAppGeneratorSchema,
+} from './schema';
 
 //##############################################//
 
 function normalizeOptions(
-  options: DemoAppGeneratorSchema
+  options: DemoAppGeneratorSchema,
 ): NoramlizedDemoAppGeneratorSchema {
-
   const name = options.name;
   const directory = options.directory ?? name;
   const displayName = options.displayName || names(name).className;
@@ -34,19 +36,21 @@ function normalizeOptions(
 
 //------------------------------//
 
-async function addPwaSupportAsync(normalizedOptions: NoramlizedDemoAppGeneratorSchema) {
-
+async function addPwaSupportAsync(
+  normalizedOptions: NoramlizedDemoAppGeneratorSchema,
+) {
   try {
     console.log(`Adding PWA support to ${normalizedOptions.name}...`);
-    execSync(`npx nx generate @angular/pwa:pwa --project=${normalizedOptions.name}`, {
-      stdio: 'inherit'
-    });
+    execSync(
+      `npx nx generate @angular/pwa:pwa --project=${normalizedOptions.name}`,
+      {
+        stdio: 'inherit',
+      },
+    );
     console.log(`✅ PWA support added successfully!`);
-
   } catch (error) {
     console.error(`Failed to add PWA support: ${error}`);
   }
-
 }
 
 //------------------------------//
@@ -57,7 +61,6 @@ async function addPwaSupportAsync(normalizedOptions: NoramlizedDemoAppGeneratorS
  * @returns A promise that resolves when the operation is complete
  */
 async function replaceDefaultPwaIcons(appRoot: string): Promise<void> {
-
   try {
     console.log(`Replacing default PWA icons with Spider-Baby logo icons...`);
 
@@ -67,8 +70,10 @@ async function replaceDefaultPwaIcons(appRoot: string): Promise<void> {
 
     // 1. Check if generated icons folder exists
     if (!fs.existsSync(generatedIconsDir)) {
-      console.log(`⚠️ No icons folder found at ${generatedIconsDir}. PWA may not be properly configured.`);
-      return
+      console.log(
+        `⚠️ No icons folder found at ${generatedIconsDir}. PWA may not be properly configured.`,
+      );
+      return;
     }
 
     console.log(`Removing default PWA icons from ${generatedIconsDir}...`);
@@ -78,8 +83,10 @@ async function replaceDefaultPwaIcons(appRoot: string): Promise<void> {
 
     // 3. Check if we have custom icons to replace with
     if (!fs.existsSync(originalIconsDir)) {
-      console.log(`⚠️ No custom icons found at ${originalIconsDir}. Using defaults.`);
-      return
+      console.log(
+        `⚠️ No custom icons found at ${originalIconsDir}. Using defaults.`,
+      );
+      return;
     }
 
     console.log(`Copying custom Spider-Baby icons to ${generatedIconsDir}...`);
@@ -94,8 +101,6 @@ async function replaceDefaultPwaIcons(appRoot: string): Promise<void> {
     fs.rmSync(originalIconsDir, { recursive: true, force: true });
 
     console.log(`✅ Custom PWA icons installed successfully!`);
-
-
   } catch (error) {
     console.error(`❌ Failed to replace PWA icons: ${error}`);
     throw error; // Re-throw to handle in the calling function if needed
@@ -106,7 +111,7 @@ async function replaceDefaultPwaIcons(appRoot: string): Promise<void> {
 
 export async function demoAppGenerator(
   tree: Tree,
-  options: DemoAppGeneratorSchema
+  options: DemoAppGeneratorSchema,
 ) {
   const normalizedOptions = normalizeOptions(options);
 
@@ -124,14 +129,21 @@ export async function demoAppGenerator(
   });
 
   // get the project root in the same that nx.applicationGenerator does.
-  const nameAndRootOptions = await determineProjectNameAndRootOptions(tree, { ...normalizedOptions, projectType: 'application' });
+  const nameAndRootOptions = await determineProjectNameAndRootOptions(tree, {
+    ...normalizedOptions,
+    projectType: 'application',
+  });
   console.log(`nameAndRootOptions:`, nameAndRootOptions);
 
   console.log(`normalizedOptions:`, normalizedOptions);
-  
 
   // Now add our custom demo files
-  generateFiles(tree, path.join(__dirname, 'files'), nameAndRootOptions.projectRoot, normalizedOptions);
+  generateFiles(
+    tree,
+    path.join(__dirname, 'files'),
+    nameAndRootOptions.projectRoot,
+    normalizedOptions,
+  );
 
   // await formatFiles(tree);
 
@@ -144,12 +156,13 @@ export async function demoAppGenerator(
 
       // Replace the default PWA icons with our custom ones
       await replaceDefaultPwaIcons(normalizedOptions.directory);
-
     } catch (error) {
       console.error(`Somerthing went wrong:`, error);
     }
 
-    console.log(`🎉 Demo application ${normalizedOptions.name} created successfully!`);
+    console.log(
+      `🎉 Demo application ${normalizedOptions.name} created successfully!`,
+    );
   };
 }
 

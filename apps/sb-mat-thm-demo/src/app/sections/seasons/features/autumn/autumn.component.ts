@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SbThemeService } from '@spider-baby/material-theming/service';
 import { SeasonalBannerComponent } from '../../ui/banner/seasonal-banner.component';
 import { SeasonalCardComponent } from '../../ui/card/seasonal-card.component';
@@ -115,6 +115,7 @@ import { AUTUMN_THEME } from '../../config/seasonal-theme.config';
       </div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .season-page {
       max-width: 1200px;

@@ -3,7 +3,7 @@ import { ScratchpadComponent } from './scratchpad.component';
 import { SocialAuthSetup } from '../../../../config/oauth.config';
 import { AccountIoService } from '@spider-baby/myid-io';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 describe('OauthComponent', () => {
   let component: ScratchpadComponent;
@@ -13,7 +13,7 @@ describe('OauthComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ScratchpadComponent],
       providers:[
-        provideHttpClient(), // Provide HttpClient
+        provideHttpClient(withXhr()), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         SocialAuthSetup.provideSocialLoginConfig(),
         AccountIoService

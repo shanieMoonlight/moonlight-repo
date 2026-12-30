@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HubBlogFirstErrorComponent } from './first-error.component';
@@ -51,7 +51,7 @@ describe('HubBlogFirstErrorComponent', () => {
     await TestBed.configureTestingModule({
       imports: [HubBlogFirstErrorComponent],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: ActivatedRoute, useValue: mockActRoute },
         { provide: SeoConfigService, useValue: mockSeoConfig },

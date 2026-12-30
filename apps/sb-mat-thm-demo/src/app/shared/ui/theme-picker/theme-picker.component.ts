@@ -18,7 +18,7 @@ import { SbThemeAvatarComponent } from "@spider-baby/material-theming/ui";
   template: `  
     <button mat-icon-button
       [matMenuTriggerFor]="themeMenu"
-      [matTooltip]="'Current theme: ' + _currentTheme()?.label">
+      [matTooltip]="'Current theme: ' + $safeNavigationMigration(_currentTheme()?.label)">
       <mat-icon aria-label="Change Component Theme">palette</mat-icon>
     </button>
     <mat-menu #themeMenu="matMenu" class="theme-menu">

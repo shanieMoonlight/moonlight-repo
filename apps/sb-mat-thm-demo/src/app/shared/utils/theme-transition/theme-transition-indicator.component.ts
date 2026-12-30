@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { ThemeTransitionService } from '@spider-baby/material-theming/service';
 
@@ -13,6 +13,7 @@ import { ThemeTransitionService } from '@spider-baby/material-theming/service';
       </div>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .transition-indicator {
       position: fixed;

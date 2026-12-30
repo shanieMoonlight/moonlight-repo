@@ -18,5 +18,13 @@
     "**/*.ts",
     "../../../../_examples/@copilot/mat-tooltip/mat-tooltip.component.ts",
     "../../../../_examples/@copilot/mat-tooltip/mat-tooltip.component.spec.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

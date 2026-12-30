@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http'; // Use this for standalone
+import { provideHttpClient, withXhr } from '@angular/common/http'; // Use this for standalone
 import {
   HttpTestingController,
   provideHttpClientTesting,
@@ -35,7 +35,7 @@ describe('DownloadSetupFilesService', () => {
       // Use providers for standalone approach
       providers: [
         DownloadSetupFilesService,
-        provideHttpClient(), // Provide HttpClient
+        provideHttpClient(withXhr()), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         { provide: FileDownloadService, useClass: MockFileDownloadService },
       ],
