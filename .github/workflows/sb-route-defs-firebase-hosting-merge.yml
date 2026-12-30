@@ -27,7 +27,7 @@ jobs:
 
         # Optional: Pass inputs if you want to override the defaults in action.yml
         with:
-          node-version: '22' # Explicitly set the Node.js version
+          node-version: '24' # Explicitly set the Node.js version
 
       # - name: Create firebase ready environment.ts from secrets
       #   uses: ./.github/actions/create_firebase_env # Reference the new action
