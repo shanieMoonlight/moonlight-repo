@@ -2,8 +2,8 @@
   "name": "@sb-hub/shared-utils/router",
   "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
-    "@angular/router": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/router": "^22.0.0",
     "@spider-baby/dev-console": "* || ^2.0.0",
     "rxjs": "^7.8.0"
   },

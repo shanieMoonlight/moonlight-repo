@@ -2,9 +2,9 @@
   "name": "@sb-hub/shared-utils/icons",
   "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
-    "@angular/material": "~22.3.0",
-    "@angular/platform-browser": "~22.3.0",
+    "@angular/core": "^22.0.0",
+    "@angular/material": "^22.0.0",
+    "@angular/platform-browser": "^22.0.0",
     "@sb-hub/core-config": "0.0.2"
   },
   "sideEffects": false

@@ -2,10 +2,10 @@
   "name": "@sb-hub/sections-blog/features-portal",
   "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^22.0.0",
     "@spider-baby/utils-mat-everything": "0.0.1 || ^1.0.0",
     "@spider-baby/utils-portal": "1.0.0 || ^2.0.0",
-    "@angular/router": "19.2.9 || ^21.0.0 || ^22.0.0",
+    "@angular/router": "^22.0.0",
     "@sb-hub/core-config": "0.0.1 || ^0.0.2",
     "@sb-hub/shared-ui/pkg-links": "0.0.1 || ^0.0.2",
     "@spider-baby/utils-seo": "0.0.1 || ^1.0.0",

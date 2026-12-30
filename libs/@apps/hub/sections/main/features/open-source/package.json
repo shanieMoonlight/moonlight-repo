@@ -2,7 +2,7 @@
   "name": "@sb-hub/sections-main/features/open-source",
   "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^22.0.0",
     "@sb-hub/core-config": "0.0.2",
     "@spider-baby/utils-mat-everything": "1.0.1",
     "@sb-hub/shared-ui/footer": "0.0.2",

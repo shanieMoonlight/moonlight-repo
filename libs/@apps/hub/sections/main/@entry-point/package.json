@@ -2,8 +2,8 @@
   "name": "@sb-hub/sections-main/entry-point",
   "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
-    "@angular/router": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@angular/router": "^22.0.0",
     "@sb-hub/sections-main/features/home": "^0.0.1 || ^0.0.2",
     "@sb-hub/sections-main/features/open-source": "^0.0.1 || ^0.0.2",
     "@sb-hub/shared-features/not-found": "^0.0.1 || ^0.0.2",

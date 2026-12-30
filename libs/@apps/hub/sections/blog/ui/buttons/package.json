@@ -2,7 +2,7 @@
   "name": "@sb-hub/sections-blog/ui-buttons",
   "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^22.0.0",
     "@spider-baby/utils-mat-everything": "0.0.1 || ^1.0.0"
   },
   "sideEffects": false
