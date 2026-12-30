@@ -17,5 +17,13 @@
   "include": [
     "**/*.ts",
     "../../../apps/myid/myid-demo/src/app/shared/auth/services/login/secret.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

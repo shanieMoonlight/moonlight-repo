@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http'; // Use this for standalone
+import { provideHttpClient, withXhr } from '@angular/common/http'; // Use this for standalone
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
@@ -9,7 +9,7 @@ describe('App', () => {
     await TestBed.configureTestingModule({
       imports: [App, RouterModule.forRoot([])],
       providers: [
-        provideHttpClient(), // Provide HttpClient
+        provideHttpClient(withXhr()), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         ],
     }).compileComponents();

@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http'; // Use this for standalone
+import { provideHttpClient, withXhr } from '@angular/common/http'; // Use this for standalone
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
@@ -30,7 +30,7 @@ describe('MainComponent', () => {
       providers: [
         IconsService,
         FirebaseUtilsService,
-        provideHttpClient(), // Provide HttpClient
+        provideHttpClient(withXhr()), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         // Provide the mock Analytics service
         { provide: Analytics, useValue: mockAnalytics },

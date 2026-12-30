@@ -7,7 +7,7 @@ import { SwUpdate } from '@angular/service-worker';
 import { SeoService, StructuredDataService, PerformanceService, UrlUtilsService, } from '@spider-baby/utils-seo';
 import { SeoConfig, SeoConfigService } from '@spider-baby/utils-seo/config';
 import { LocalFileDownloadServiceService } from '@spider-baby/utils-file-saver';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 // Create a mock SwUpdate service
 const mockSwUpdate = {
@@ -58,7 +58,7 @@ describe('HubBlogProgImgTutorialComponent', () => {
     await TestBed.configureTestingModule({
       imports: [HubBlogProgImgTutorialComponent, RouterModule.forRoot([])],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         IconsService,
         LocalFileDownloadServiceService,

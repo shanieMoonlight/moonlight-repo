@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatEverythingModule } from '@spider-baby/material-theming/utils';
 import { HighlightModule } from 'ngx-highlightjs';
 import { AppRouteDefs } from '../../../../app-route-defs';
@@ -10,6 +10,7 @@ console.log(AppRouteDefs.routes.admin.products.route('new-product'));
   templateUrl: './tutorial.component.html',
   styleUrls: [ './tutorial.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     HighlightModule,

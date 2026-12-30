@@ -5,7 +5,7 @@ import { IconsService } from '../../shared/utils/icons/icons.service';
 import { SwUpdate } from '@angular/service-worker';
 import { SeoService, StructuredDataService, PerformanceService, UrlUtilsService } from '@spider-baby/utils-seo';
 import { SeoConfig, SeoConfigService } from '@spider-baby/utils-seo/config';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { LoginService } from '@spider-baby/myid-auth/services';
 import { ComponentRef, signal } from '@angular/core';
@@ -67,7 +67,7 @@ describe('MainComponent', () => {
     await TestBed.configureTestingModule({
       imports: [MainComponent, RouterModule.forRoot([])],
       providers: [IconsService,
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: SeoConfigService, useValue: mockSeoConfig },
         { provide: SeoService, useValue: mockSeoService },

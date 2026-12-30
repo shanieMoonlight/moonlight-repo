@@ -14,5 +14,17 @@
     "jest.config.ts",
     "**/*.test.ts"
   ],
-  "include": ["**/*.ts", "../../ui/ui-kit/buttons/src/lib/button-facebook/facebook-btn.component.spec.ts", "../../ui/ui-kit/buttons/src/lib/button-facebook/facebook-btn.component.ts"]
+  "include": [
+    "**/*.ts",
+    "../../ui/ui-kit/buttons/src/lib/button-facebook/facebook-btn.component.spec.ts",
+    "../../ui/ui-kit/buttons/src/lib/button-facebook/facebook-btn.component.ts"
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

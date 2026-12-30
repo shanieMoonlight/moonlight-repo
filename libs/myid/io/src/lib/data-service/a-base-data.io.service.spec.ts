@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClient, HttpErrorResponse, provideHttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, provideHttpClient, withXhr } from '@angular/common/http';
 import { of, throwError, firstValueFrom } from 'rxjs';
 import { ABaseHttpService } from './a-base-data.io.service';
 import { MyIdIoLoggerService } from './io-logger';
@@ -34,7 +34,7 @@ describe('ABaseHttpService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: MyIdIoLoggerService, useValue: logger },
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
       ],
     });

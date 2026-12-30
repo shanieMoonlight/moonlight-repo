@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule, RouterOutlet } from '@angular/router';
 import { SbDarkModeToggleMatComponent, SbThemePickerMatComponent } from '@spider-baby/material-theming/components';
 import { MatEverythingModule } from '@spider-baby/material-theming/utils';
@@ -18,6 +18,7 @@ import { API_ROUTES } from './config/route-data';
     ApiNavbarComponent
   ],
   templateUrl: './api.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./api.component.scss'],
 })
 export class ApiComponent implements OnInit {

@@ -36,14 +36,6 @@
           }
         ]
       }
-    },
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "tools/app-libs-plugin/jest.config.ts",
-        "tsConfig": "tools/app-libs-plugin/tsconfig.spec.json"
-      }
     }
   }
 }

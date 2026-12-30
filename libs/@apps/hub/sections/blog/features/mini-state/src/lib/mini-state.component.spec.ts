@@ -6,7 +6,7 @@ import { SwUpdate } from '@angular/service-worker';
 import { SeoService, StructuredDataService, PerformanceService, UrlUtilsService, } from '@spider-baby/utils-seo';
 import { SeoConfig, SeoConfigService } from '@spider-baby/utils-seo/config';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 
 // Create a mock SwUpdate service
 const mockSwUpdate = {
@@ -58,7 +58,7 @@ describe('HubBlogMiniStateComponent', () => {
       imports: [HubBlogMiniStateComponent, RouterModule.forRoot([])],
       providers: [
         IconsService,
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: SeoConfigService, useValue: mockSeoConfig },
         { provide: SeoService, useValue: mockSeoService },

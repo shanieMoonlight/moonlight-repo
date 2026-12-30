@@ -1,12 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { Portal, ComponentPortal } from '@angular/cdk/portal';
-import { signal, effect, Component } from '@angular/core';
+import { signal, effect, Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { SbPortalBridgeService } from './portal-bridge.service';
 
 // Simple test component to use with ComponentPortal
 @Component({
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div>Test Portal Content</div>`
 })
 class TestPortalComponent {}
@@ -14,6 +15,7 @@ class TestPortalComponent {}
 // Another test component for testing multiple portals
 @Component({
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<div>Second Portal Content</div>`
 })
 class SecondTestPortalComponent {}

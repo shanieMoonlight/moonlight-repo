@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SearchComponent } from './search.component';
 import { SearchService } from '../services/search.service';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('SearchComponent', () => {
@@ -12,7 +12,7 @@ describe('SearchComponent', () => {
     await TestBed.configureTestingModule({
       imports: [SearchComponent],
       providers:[
-        provideHttpClient(), // Provide HttpClient
+        provideHttpClient(withXhr()), // Provide HttpClient
         provideHttpClientTesting(), // Provide testing support
         SearchService]
     }).compileComponents();

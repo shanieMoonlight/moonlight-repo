@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { SbThemeService } from '@spider-baby/material-theming/service';
@@ -15,6 +15,7 @@ import { HighlightModule } from 'ngx-highlightjs';
     HighlightModule
   ],
   templateUrl: './mutli-theme-demo.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './multi-theme-demo.component.scss'
 })
 export class MultiThemeApiDemoComponent {

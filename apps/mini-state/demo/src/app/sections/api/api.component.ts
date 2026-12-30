@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { SbDarkModeToggleMatComponent, SbThemePickerMatComponent } from '@spider-baby/material-theming/components';
 import { MatEverythingModule } from '@spider-baby/material-theming/utils';
@@ -20,6 +20,7 @@ import { ApiNavbarComponent } from './ui/navbar/navbar.component';
   ],
   selector: 'sb-api-root',
   templateUrl: './api.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './api.component.scss',
 })
 export class ApiComponent {

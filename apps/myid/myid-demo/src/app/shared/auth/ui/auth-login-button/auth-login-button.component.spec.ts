@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, ParamMap } from '@angular/router';
@@ -34,7 +34,7 @@ describe('AuthLoginButtonComponent', () => {
     await TestBed.configureTestingModule({
       imports: [SbAuthLoginButtonComponent],
           providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         { provide: MyIdRouter, useValue: mockRouter },
         { provide: ActivatedRoute, useValue: mockActRoute }

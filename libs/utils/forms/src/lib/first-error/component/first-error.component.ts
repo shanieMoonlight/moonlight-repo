@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, input, TemplateRef } from "@angular/core";
+import { Component, input, TemplateRef, ChangeDetectionStrategy } from "@angular/core";
 import { AbstractControl } from "@angular/forms";
 
 @Component({
@@ -21,6 +21,7 @@ import { AbstractControl } from "@angular/forms";
         }
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     :host {
       display: block;

@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Component, PLATFORM_ID, TemplateRef, ViewChild } from '@angular/core';
+import { Component, PLATFORM_ID, TemplateRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { By } from '@angular/platform-browser';
 
 import { SbPortalInputComponent } from './portal-input.component';
@@ -28,6 +28,7 @@ class MockSbPortalBridgeService {
 @Component({
   standalone: true,
   imports: [SbPortalInputComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template #testTemplate>
       <div class="test-content">Test Content</div>

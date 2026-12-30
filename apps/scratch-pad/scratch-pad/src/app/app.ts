@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ScratchPadNavbar } from "./ui/nav/nav";
 import { SbDarkModeToggleMatComponent, SbThemePickerMatComponent } from '@spider-baby/material-theming/components';
@@ -9,6 +9,7 @@ import { SbDarkModeToggleMatComponent, SbThemePickerMatComponent } from '@spider
     SbThemePickerMatComponent,],
   selector: 'scratch-pad-root',
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss',
 })
 export class App {

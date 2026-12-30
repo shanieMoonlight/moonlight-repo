@@ -1,5 +1,5 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { Component, provideZoneChangeDetection } from '@angular/core';
+import { Component, provideZoneChangeDetection, ChangeDetectionStrategy } from '@angular/core';
 import { MyIdOAuthBuilder } from '@spider-baby/myid-auth/config';
 
 /**
@@ -9,6 +9,7 @@ import { MyIdOAuthBuilder } from '@spider-baby/myid-auth/config';
 @Component({
   selector: 'app-root',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<h1>MyId OAuth demo (Google only)</h1>`
 })
 class AppComponent {}

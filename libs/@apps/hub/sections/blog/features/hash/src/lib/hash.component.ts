@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SeoService } from '@spider-baby/utils-seo';
 // import { IconsService } from '@sb-hub-blog-features-hash/shared-utils/icons';
@@ -10,6 +10,7 @@ import { SeoService } from '@spider-baby/utils-seo';
   providers: [],
   selector: 'sb-hub-blog-features-hash',
   templateUrl: './hash.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './hash.component.scss',
 })
 export class HubBlogHashComponent {

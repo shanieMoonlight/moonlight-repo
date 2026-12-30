@@ -382,7 +382,12 @@
       "@sb-hub/sections-blog/features-my-new-page": [
         "libs/@apps/hub/sections/blog/features/my-new-page/src/index.ts"
       ]
-    }
+    },
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   },
   "exclude": ["node_modules", "tmp"]
 }

@@ -2,7 +2,10 @@
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "defaultBase": "master",
   "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ],
     "production": [
       "default",
       "!{projectRoot}/.eslintrc.json",
@@ -13,77 +16,113 @@
       "!{projectRoot}/src/test-setup.[jt]s",
       "!{projectRoot}/test-setup.[jt]s"
     ],
-    "sharedGlobals": ["{workspaceRoot}/.github/workflows/ci.yml"]
+    "sharedGlobals": [
+      "{workspaceRoot}/.github/workflows/ci.yml"
+    ]
   },
   "tasksRunnerOptions": {
     "default": {
       "runner": "nx/tasks-runners/default",
       "options": {
-        "cacheableOperations": ["build", "lint", "test", "e2e"]
+        "cacheableOperations": [
+          "build",
+          "lint",
+          "test",
+          "e2e"
+        ]
       }
     }
   },
   "targetDefaults": {
     "@angular-devkit/build-angular:application": {
       "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["production", "^production"]
-    },
-    "@nx/eslint:lint": {
-      "cache": true,
+      "dependsOn": [
+        "^build"
+      ],
       "inputs": [
-        "default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs"
+        "production",
+        "^production"
       ]
     },
-    "@nx/jest:jest": {
-      "cache": true,
-      "inputs": ["default", "^production", "{workspaceRoot}/jest.preset.js"],
-      "options": {
-        "passWithNoTests": true
-      },
-      "configurations": {
-        "ci": {
-          "ci": true,
-          "codeCoverage": true
-        }
-      }
-    },
     "e2e-ci--**/*": {
-      "dependsOn": ["^build"]
+      "dependsOn": [
+        "^build"
+      ]
     },
     "@nx/angular:package": {
       "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["production", "^production"]
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "production",
+        "^production"
+      ]
     },
     "@nx/esbuild:esbuild": {
       "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["production", "^production"]
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "production",
+        "^production",
+        {
+          "dependentTasksOutputFiles": "**/*",
+          "transitive": true
+        }
+      ]
     },
     "@nx/js:tsc": {
       "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["production", "^production"]
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "production",
+        "^production"
+      ]
     },
     "@nx/angular:unit-test": {
       "cache": true,
-      "inputs": ["default", "^production"]
+      "inputs": [
+        "default",
+        "^production"
+      ]
     },
     "@angular/build:application": {
       "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["production", "^production"]
-    }
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "production",
+        "^production"
+      ]
+    },
+    "test": [
+      {
+        "filter": {
+          "plugin": "@nx/jest/plugin"
+        },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "coverage": true
+          }
+        },
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    ]
   },
   "plugins": [
     {
       "plugin": "@nx/playwright/plugin",
       "options": {
-        "targetName": "e2e"
+        "targetName": "e2e",
+        "installBrowsers": false
       }
     },
     {
@@ -91,6 +130,178 @@
       "options": {
         "targetName": "lint"
       }
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      },
+      "include": [
+        "apps/hub/sb-hub/**/*",
+        "apps/mini-state/demo/**/*",
+        "apps/myid/myid-demo/**/*",
+        "apps/routes/routes/**/*",
+        "apps/sb-mat-thm-demo/**/*",
+        "apps/scratch-pad/scratch-pad/**/*",
+        "apps/tutorials/tutorials/**/*",
+        "libs/@apps/hub/@core/config/**/*",
+        "libs/@apps/hub/@entry-point/**/*",
+        "libs/@apps/hub/@route-defs/**/*",
+        "libs/@apps/hub/sections/blog/@entry-point/**/*",
+        "libs/@apps/hub/sections/blog/@route-defs/**/*",
+        "libs/@apps/hub/sections/blog/config/**/*",
+        "libs/@apps/hub/sections/blog/features/auth-service/**/*",
+        "libs/@apps/hub/sections/blog/features/dotnet-di-reg-test/**/*",
+        "libs/@apps/hub/sections/blog/features/firebase-deploy/**/*",
+        "libs/@apps/hub/sections/blog/features/first-error/**/*",
+        "libs/@apps/hub/sections/blog/features/hash/**/*",
+        "libs/@apps/hub/sections/blog/features/home/**/*",
+        "libs/@apps/hub/sections/blog/features/mat-theming/**/*",
+        "libs/@apps/hub/sections/blog/features/mini-state/**/*",
+        "libs/@apps/hub/sections/blog/features/portal/**/*",
+        "libs/@apps/hub/sections/blog/features/prog-img-tutorial/**/*",
+        "libs/@apps/hub/sections/blog/features/route-defs-tutorial/**/*",
+        "libs/@apps/hub/sections/blog/features/value-generated-never/**/*",
+        "libs/@apps/hub/sections/blog/ui/buttons/**/*",
+        "libs/@apps/hub/sections/blog/ui/deferred-grid/**/*",
+        "libs/@apps/hub/sections/blog/ui/nav/**/*",
+        "libs/@apps/hub/sections/main/@entry-point/**/*",
+        "libs/@apps/hub/sections/main/@route-defs/**/*",
+        "libs/@apps/hub/sections/main/config/**/*",
+        "libs/@apps/hub/sections/main/features/home/**/*",
+        "libs/@apps/hub/sections/main/features/open-source/**/*",
+        "libs/@apps/hub/sections/main/features/tester/**/*",
+        "libs/@apps/hub/sections/main/ui/nav/**/*",
+        "libs/@apps/hub/sections/main/utils/title/**/*",
+        "libs/@apps/hub/shared/features/not-found/**/*",
+        "libs/@apps/hub/shared/ui/animations/**/*",
+        "libs/@apps/hub/shared/ui/footer/**/*",
+        "libs/@apps/hub/shared/ui/hero-banner/**/*",
+        "libs/@apps/hub/shared/ui/pkg-links/**/*",
+        "libs/@apps/hub/shared/utils/icons/**/*",
+        "libs/@apps/hub/shared/utils/router/**/*",
+        "libs/auth/auth-signal/**/*",
+        "libs/auth/jwt-utils/**/*",
+        "libs/myid/auth/**/*",
+        "libs/myid/io/**/*",
+        "libs/myid/ui/**/*",
+        "libs/packages/@spider-baby/mini-state/**/*",
+        "libs/packages/@spider-baby/ssr/storage/**/*",
+        "libs/packages/@spider-baby/theming/**/*",
+        "libs/posts/route-defs-tutorial/**/*",
+        "libs/tools/generators/swagger-io-codegen/**/*",
+        "libs/tools/generators/utils/**/*",
+        "libs/ui/cards/**/*",
+        "libs/ui/code-samples/**/*",
+        "libs/ui/git/**/*",
+        "libs/ui/notifications/mat-notifications/**/*",
+        "libs/ui/toast/**/*",
+        "libs/ui/ui-kit/**/*",
+        "libs/ui/utils/**/*",
+        "libs/utils/common/**/*",
+        "libs/utils/dev-console/**/*",
+        "libs/utils/file-saver/**/*",
+        "libs/utils/firebase/**/*",
+        "libs/utils/forms/**/*",
+        "libs/utils/imgs/**/*",
+        "libs/utils/mat/everything/**/*",
+        "libs/utils/memoization/**/*",
+        "libs/utils/oinw/**/*",
+        "libs/utils/portal/**/*",
+        "libs/utils/routes/**/*",
+        "libs/utils/rxjs/**/*",
+        "libs/utils/seo/**/*",
+        "libs/utils/share/**/*",
+        "libs/utils/testing/**/*",
+        "tools/app-libs-plugin/**/*",
+        "tools/demo-plugin/**/*",
+        "tools/**/*",
+        "tools/shortcuts-plugin/**/*",
+        "tools/swagger-codegen-plugin/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": [
+        "apps/hub/sb-hub/**/*",
+        "apps/mini-state/demo/**/*",
+        "apps/myid/myid-demo/**/*",
+        "apps/routes/routes/**/*",
+        "apps/sb-mat-thm-demo/**/*",
+        "apps/scratch-pad/scratch-pad/**/*",
+        "apps/tutorials/tutorials/**/*",
+        "libs/@apps/hub/@core/config/**/*",
+        "libs/@apps/hub/@entry-point/**/*",
+        "libs/@apps/hub/@route-defs/**/*",
+        "libs/@apps/hub/sections/blog/@entry-point/**/*",
+        "libs/@apps/hub/sections/blog/@route-defs/**/*",
+        "libs/@apps/hub/sections/blog/config/**/*",
+        "libs/@apps/hub/sections/blog/features/auth-service/**/*",
+        "libs/@apps/hub/sections/blog/features/dotnet-di-reg-test/**/*",
+        "libs/@apps/hub/sections/blog/features/firebase-deploy/**/*",
+        "libs/@apps/hub/sections/blog/features/first-error/**/*",
+        "libs/@apps/hub/sections/blog/features/hash/**/*",
+        "libs/@apps/hub/sections/blog/features/home/**/*",
+        "libs/@apps/hub/sections/blog/features/mat-theming/**/*",
+        "libs/@apps/hub/sections/blog/features/mini-state/**/*",
+        "libs/@apps/hub/sections/blog/features/portal/**/*",
+        "libs/@apps/hub/sections/blog/features/prog-img-tutorial/**/*",
+        "libs/@apps/hub/sections/blog/features/route-defs-tutorial/**/*",
+        "libs/@apps/hub/sections/blog/features/value-generated-never/**/*",
+        "libs/@apps/hub/sections/blog/ui/buttons/**/*",
+        "libs/@apps/hub/sections/blog/ui/deferred-grid/**/*",
+        "libs/@apps/hub/sections/blog/ui/nav/**/*",
+        "libs/@apps/hub/sections/main/@entry-point/**/*",
+        "libs/@apps/hub/sections/main/@route-defs/**/*",
+        "libs/@apps/hub/sections/main/config/**/*",
+        "libs/@apps/hub/sections/main/features/home/**/*",
+        "libs/@apps/hub/sections/main/features/open-source/**/*",
+        "libs/@apps/hub/sections/main/features/tester/**/*",
+        "libs/@apps/hub/sections/main/ui/nav/**/*",
+        "libs/@apps/hub/sections/main/utils/title/**/*",
+        "libs/@apps/hub/shared/features/not-found/**/*",
+        "libs/@apps/hub/shared/ui/animations/**/*",
+        "libs/@apps/hub/shared/ui/footer/**/*",
+        "libs/@apps/hub/shared/ui/hero-banner/**/*",
+        "libs/@apps/hub/shared/ui/pkg-links/**/*",
+        "libs/@apps/hub/shared/utils/icons/**/*",
+        "libs/@apps/hub/shared/utils/router/**/*",
+        "libs/auth/auth-signal/**/*",
+        "libs/auth/jwt-utils/**/*",
+        "libs/myid/auth/**/*",
+        "libs/myid/io/**/*",
+        "libs/myid/ui/**/*",
+        "libs/packages/@spider-baby/mini-state/**/*",
+        "libs/packages/@spider-baby/ssr/storage/**/*",
+        "libs/packages/@spider-baby/theming/**/*",
+        "libs/posts/route-defs-tutorial/**/*",
+        "libs/ui/cards/**/*",
+        "libs/ui/code-samples/**/*",
+        "libs/ui/git/**/*",
+        "libs/ui/notifications/mat-notifications/**/*",
+        "libs/ui/toast/**/*",
+        "libs/ui/ui-kit/**/*",
+        "libs/ui/utils/**/*",
+        "libs/utils/common/**/*",
+        "libs/utils/dev-console/**/*",
+        "libs/utils/file-saver/**/*",
+        "libs/utils/firebase/**/*",
+        "libs/utils/forms/**/*",
+        "libs/utils/imgs/**/*",
+        "libs/utils/mat/everything/**/*",
+        "libs/utils/memoization/**/*",
+        "libs/utils/oinw/**/*",
+        "libs/utils/portal/**/*",
+        "libs/utils/routes/**/*",
+        "libs/utils/rxjs/**/*",
+        "libs/utils/seo/**/*",
+        "libs/utils/share/**/*",
+        "libs/utils/testing/**/*"
+      ]
     }
   ],
   "generators": {
@@ -122,12 +333,6 @@
     },
     "@schematics/angular:service": {
       "type": "service"
-    },
-    "@nx/angular:scam": {
-      "type": "component"
-    },
-    "@nx/angular:scam-directive": {
-      "type": "directive"
     },
     "@nx/angular:guard": {
       "typeSeparator": "."
@@ -164,5 +369,9 @@
     "version": {
       "preVersionCommand": "npx nx run-many -t build"
     }
+  },
+  "analytics": false,
+  "affected": {
+    "legacy": true
   }
 }
