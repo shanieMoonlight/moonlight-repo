@@ -1,10 +1,12 @@
 {
   "name": "@sb-hub/sections-main/config",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0",
-    "@sb-hub/ui-cards": "0.0.1"
+    "@angular/common": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@sb-hub/ui-cards": "0.0.1 || ^1.0.0",
+    "@sb-hub/app/route-definitions": "0.0.2",
+    "@sb-hub/core-config": "0.0.2"
   },
   "sideEffects": false
 }

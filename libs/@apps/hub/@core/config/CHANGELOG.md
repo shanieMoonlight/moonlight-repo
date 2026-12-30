@@ -1,0 +1,7 @@
+# Changelog
+
+## [0.0.2] - 2026-12-30
+
+### Changed
+- Expanded peer dependency support to include Angular 21 and Angular 22.
+- Updated peer dependency ranges to include installed major versions where required.

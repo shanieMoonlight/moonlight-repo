@@ -1,11 +1,14 @@
 {
   "name": "@sb-hub/shared-ui/hero-banner",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0",
-    "@angular/router": "^19.2.0",
-    "@spider-baby/material-theming": "*",
-    "@angular/common": "19.2.9"
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/router": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@spider-baby/material-theming": "* || ^2.0.0",
+    "@angular/common": "19.2.9 || ^21.0.0 || ^22.0.0",
+    "@sb-hub/core-config": "0.0.2",
+    "@angular/platform-browser": "~22.3.0",
+    "@spider-baby/utils-img": "2.0.1"
   },
   "sideEffects": false
 }

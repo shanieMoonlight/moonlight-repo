@@ -1,8 +1,8 @@
 {
   "name": "@sb-hub/shared-ui/footer",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0"
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0"
   },
   "sideEffects": false
 }

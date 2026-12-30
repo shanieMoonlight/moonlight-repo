@@ -1,9 +1,12 @@
 {
   "name": "@spider-baby/utils-firebase",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0"
+    "@angular/common": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/fire": "^22.0.0",
+    "@spider-baby/dev-console": "2.0.1",
+    "firebase": "^13.5.1"
   },
   "sideEffects": false
 }

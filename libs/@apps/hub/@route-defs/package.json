@@ -1,9 +1,9 @@
 {
   "name": "@sb-hub/app/route-definitions",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0"
+    "@sb-hub/sections-main/route-defs": "0.0.1",
+    "@sb-hub/sections-blog/route-defs": "0.0.2"
   },
   "sideEffects": false
 }

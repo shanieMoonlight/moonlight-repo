@@ -1,18 +1,21 @@
 {
   "name": "@sb-hub/sections-main/entry-point",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "^19.2.0",
-    "@angular/router": "^19.2.0",
-    "@sb-hub/sections-main/features/home": "^0.0.1",
-    "@sb-hub/sections-main/features/open-source": "^0.0.1",
-    "@sb-hub/shared-features/not-found": "^0.0.1",
-    "@spider-baby/material-theming": "^1.0.1",
-    "@spider-baby/utils-seo": "^0.0.1",
-    "@sb-hub/shared-utils/icons": "^0.0.1",
-    "@sb-hub/sections-main/ui/nav": "^0.0.1",
-    "@sb-hub/sections-main/utils/title": "^0.0.1",
-    "@sb-hub/sections-main/route-defs": "0.0.1"
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/router": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@sb-hub/sections-main/features/home": "^0.0.1 || ^0.0.2",
+    "@sb-hub/sections-main/features/open-source": "^0.0.1 || ^0.0.2",
+    "@sb-hub/shared-features/not-found": "^0.0.1 || ^0.0.2",
+    "@spider-baby/material-theming": "^1.0.1 || ^2.0.0",
+    "@spider-baby/utils-seo": "^0.0.1 || ^1.0.0",
+    "@sb-hub/shared-utils/icons": "^0.0.1 || ^0.0.2",
+    "@sb-hub/sections-main/ui/nav": "^0.0.1 || ^0.0.2",
+    "@sb-hub/sections-main/utils/title": "^0.0.1 || ^0.0.2",
+    "@sb-hub/sections-main/route-defs": "0.0.1",
+    "@sb-hub/app/route-definitions": "0.0.2",
+    "@spider-baby/utils-routes": "1.0.1",
+    "@sb-hub/sections-main/features-tester": "0.0.2"
   },
   "sideEffects": false
 }

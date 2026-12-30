@@ -1,23 +1,23 @@
 {
   "name": "@sb-hub/sections-blog/features-first-error",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/core": "20.1.2",
-    "@angular/forms": "20.1.2",
-    "@spider-baby/ui-kit": "1.0.0",
+    "@angular/core": "20.1.2 || ^21.0.0 || ^22.0.0",
+    "@angular/forms": "20.1.2 || ^21.0.0 || ^22.0.0",
+    "@spider-baby/ui-kit": "1.0.0 || ^1.0.0",
     "@spider-baby/utils-forms": "1.0.0 || ^2.0.0",
-    "@angular/material": "20.1.2",
-    "@angular/router": "20.1.2",
-    "@sb-hub/core-config": "0.0.1",
-    "@sb-hub/sections-blog/ui-buttons": "0.0.1",
-    "@sb-hub/shared-ui/pkg-links": "0.0.1",
-    "@spider-baby/mini-state": "2.0.0",
-    "@spider-baby/utils-file-saver": "2.0.0",
-    "@spider-baby/utils-seo": "1.0.0",
+    "@angular/material": "20.1.2 || ^21.0.0 || ^22.0.0",
+    "@angular/router": "20.1.2 || ^21.0.0 || ^22.0.0",
+    "@sb-hub/core-config": "0.0.1 || ^0.0.2",
+    "@sb-hub/sections-blog/ui-buttons": "0.0.1 || ^0.0.2",
+    "@sb-hub/shared-ui/pkg-links": "0.0.1 || ^0.0.2",
+    "@spider-baby/mini-state": "2.0.0 || ^2.0.0",
+    "@spider-baby/utils-file-saver": "2.0.0 || ^2.0.0",
+    "@spider-baby/utils-seo": "1.0.0 || ^1.0.0",
     "ngx-highlightjs": "^14.0.1",
     "rxjs": "~7.8.0",
-    "@spider-baby/utils-portal": "2.0.0",
-    "@sb-hub/shared-ui/hero-banner": "0.0.1"
+    "@spider-baby/utils-portal": "2.0.0 || ^2.0.0",
+    "@sb-hub/shared-ui/hero-banner": "0.0.1 || ^0.0.2"
   },
   "sideEffects": false
 }

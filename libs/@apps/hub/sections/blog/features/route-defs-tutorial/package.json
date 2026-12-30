@@ -1,9 +1,14 @@
 {
   "name": "@sb-hub/sections-blog/features-route-defs-tutorial",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0"
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/router": "~22.3.0",
+    "@spider-baby/utils-seo": "1.0.1",
+    "@spider-baby/posts-route-defs-tutorial": "1.0.1",
+    "@sb-hub/shared-ui/footer": "0.0.2",
+    "@spider-baby/utils-portal": "2.0.4",
+    "@sb-hub/shared-ui/pkg-links": "0.0.2"
   },
   "sideEffects": false
 }

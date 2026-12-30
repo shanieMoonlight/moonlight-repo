@@ -1,18 +1,17 @@
 {
   "name": "@spider-baby/ui-mat-notifications",
-  "version": "1.0.0", 
+  "version": "1.0.1",
   "description": "Material Design based popup notification components (loader, toast, success, error) for Angular.",
-  "author": "shanieMoonlight", 
-  "license": "MIT", 
+  "author": "shanieMoonlight",
+  "license": "MIT",
   "peerDependencies": {
-    "@angular/common": "^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0",
-    "@angular/core": "^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0",
-    "@angular/material": "17.x || 18.x || 19.x || 20.x"
+    "@angular/common": "^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0 || ^22.0.0",
+    "@angular/material": "17.x || 18.x || 19.x || 20.x || ^21.0.0 || ^22.0.0"
   },
-  "dependencies": {
-  },
+  "dependencies": {},
   "sideEffects": false,
-  "ngPackage": { 
+  "ngPackage": {
     "$schema": "../../../../node_modules/ng-packagr/ng-package.schema.json",
     "dest": "../../../../dist/libs/ui/notifications/mat-notifications",
     "lib": {

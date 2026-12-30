@@ -1,9 +1,11 @@
 {
   "name": "@sb-hub/sections-main/utils/title",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0"
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@sb-hub/shared-utils/router": "0.0.2",
+    "@sb-hub/sections-main/route-defs": "0.0.1",
+    "rxjs": "~7.8.0"
   },
   "sideEffects": false
 }

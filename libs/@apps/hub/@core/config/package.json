@@ -1,9 +1,16 @@
 {
   "name": "@sb-hub/core-config",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@spider-baby/material-theming": "^1.0.0",
-    "@spider-baby/utils-seo": "^0.0.1"
+    "@spider-baby/material-theming": "^1.0.0 || ^2.0.0",
+    "@spider-baby/utils-seo": "^0.0.1 || ^1.0.0",
+    "@spider-baby/utils-routes": "1.0.1",
+    "@angular/common": "~22.3.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "~22.3.0 || ^21.0.0 || ^22.0.0",
+    "@spider-baby/dev-console": "2.0.1 || ^2.0.0",
+    "@spider-baby/ui-toast": "1.0.1",
+    "@angular/cdk": "~22.3.0 || ^21.0.0 || ^22.0.0",
+    "@spider-baby/utils-file-saver": "2.0.1"
   },
   "sideEffects": false
 }

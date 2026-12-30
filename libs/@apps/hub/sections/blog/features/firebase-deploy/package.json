@@ -1,9 +1,9 @@
 {
   "name": "@sb-hub/sections-blog/features-firebase-deploy",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0"
+    "@angular/common": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0"
   },
   "sideEffects": false
 }

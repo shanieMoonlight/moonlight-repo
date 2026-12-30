@@ -1,9 +1,10 @@
 {
   "name": "@sb-hub/sections-main/features-tester",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0"
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@spider-baby/ui-toast": "1.0.1",
+    "@spider-baby/utils-mat-everything": "1.0.1"
   },
   "sideEffects": false
 }

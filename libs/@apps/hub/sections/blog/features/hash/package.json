@@ -1,9 +1,10 @@
 {
   "name": "@sb-hub/sections-blog/features-hash",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "peerDependencies": {
-    "@angular/common": "^19.2.0",
-    "@angular/core": "^19.2.0"
+    "@angular/core": "^19.2.0 || ^21.0.0 || ^22.0.0",
+    "@angular/router": "~22.3.0",
+    "@spider-baby/utils-seo": "1.0.1"
   },
   "sideEffects": false
 }
