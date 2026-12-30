@@ -1,4 +1,4 @@
-import { Schema } from "@nx/angular/src/generators/library/schema";
+import { Schema } from "@nx/angular/dist/src/generators/library/schema";
 
 //##############################################//
 
@@ -9,7 +9,7 @@ export type DefaultLibraryOptions = Omit<Schema, 'directory'>;
 export function getDefaultLibraryOptions(): DefaultLibraryOptions {
 
     return {
-        addTailwind: false,
+        // addTailwind: false,
         skipFormat: false,
         // simpleName: false,
         addModuleSpec: false,
@@ -21,7 +21,7 @@ export function getDefaultLibraryOptions(): DefaultLibraryOptions {
         routing: false,
         lazy: false,
         strict: true,
-        setParserOptionsProject: false,
+        // setParserOptionsProject: false,
         skipModule: true,
         skipPackageJson: false,
         standalone: true,
@@ -32,7 +32,7 @@ export function getDefaultLibraryOptions(): DefaultLibraryOptions {
         style: 'scss',
         skipTests: false,
         skipSelector: false,
-        addPlugin: false,
+        // addPlugin: false,
     }
 }
 
