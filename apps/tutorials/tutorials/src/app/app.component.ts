@@ -10,7 +10,6 @@ import { filter } from 'rxjs';
   template: `
     <router-outlet />
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `    
  :host {
    display: block;

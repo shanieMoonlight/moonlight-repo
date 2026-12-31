@@ -16,7 +16,6 @@ import { IconsService } from './utils/icons/icons.service';
   providers: [],
   selector: 'sb-firebase-root',
   templateUrl: './firebase.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './firebase.component.scss',
 })
 export class FirebaseComponent {

@@ -25,7 +25,6 @@ import { AppImages1 } from '../../config/images';
       </button>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       :host {

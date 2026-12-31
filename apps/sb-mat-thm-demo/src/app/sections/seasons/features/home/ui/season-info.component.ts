@@ -46,7 +46,6 @@ export interface SeasonCardData {
       </mat-card-actions>
     </mat-card>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .season-card {
       display: flex;

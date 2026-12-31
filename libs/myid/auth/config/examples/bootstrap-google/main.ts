@@ -9,7 +9,6 @@ import { MyIdOAuthBuilder } from '@spider-baby/myid-auth/config';
 @Component({
   selector: 'app-root',
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<h1>MyId OAuth demo (Google only)</h1>`
 })
 class AppComponent {}

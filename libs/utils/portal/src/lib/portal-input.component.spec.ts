@@ -28,7 +28,6 @@ class MockSbPortalBridgeService {
 @Component({
   standalone: true,
   imports: [SbPortalInputComponent],
-  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ng-template #testTemplate>
       <div class="test-content">Test Content</div>

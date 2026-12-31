@@ -11,7 +11,6 @@ import { filter } from 'rxjs/operators';
   template: `
     <router-outlet />
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `    
  :host {
    display: block;

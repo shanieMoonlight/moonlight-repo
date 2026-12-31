@@ -115,7 +115,6 @@ import { AUTUMN_THEME } from '../../config/seasonal-theme.config';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .season-page {
       max-width: 1200px;

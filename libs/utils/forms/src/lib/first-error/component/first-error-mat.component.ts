@@ -18,7 +18,6 @@ import {MatFormFieldModule} from '@angular/material/form-field';
         }
     }
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     :host {
       display: block;

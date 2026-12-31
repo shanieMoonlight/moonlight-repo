@@ -25,7 +25,6 @@ import { HubAppImages } from '@sb-hub/core-config/images';
       </button>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       :host {

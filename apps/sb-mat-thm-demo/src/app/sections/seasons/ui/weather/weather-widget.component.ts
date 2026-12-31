@@ -38,7 +38,6 @@ import { MatDividerModule } from '@angular/material/divider';
       </div>
     </mat-card>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .weather-card {
       width: 100%;

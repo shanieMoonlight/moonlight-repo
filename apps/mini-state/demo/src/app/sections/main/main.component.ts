@@ -19,7 +19,6 @@ import { NavbarComponent } from './ui/navbar/navbar.component';
   ],
   selector: 'sb-main-root',
   templateUrl: './main.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './main.component.scss',
 })
 export class MainComponent {

@@ -23,7 +23,6 @@ const defaultSmallToLargeImgFn = ProgImgLoaderFunctions.replaceSegment('placehol
   ],
   templateUrl: './hero-banner-2.component.html',
   styleUrl: './hero-banner-2.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
   host:{
     '[style.--canvas-opacity]': 'canvasOpacity()'
   }

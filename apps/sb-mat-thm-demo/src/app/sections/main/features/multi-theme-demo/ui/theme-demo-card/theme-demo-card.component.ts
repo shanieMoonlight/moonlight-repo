@@ -52,7 +52,6 @@ export interface ThemeDemoConfig {
   ],
   templateUrl: './theme-demo-card.component.html',
   styleUrl: './theme-demo-card.component.scss',
-  changeDetection: ChangeDetectionStrategy.Eager,
   host: {
     // '[style.borderColor]': '_currentTheme().primaryColor'
   },

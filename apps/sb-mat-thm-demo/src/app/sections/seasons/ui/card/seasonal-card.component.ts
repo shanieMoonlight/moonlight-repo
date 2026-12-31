@@ -24,7 +24,6 @@ import { MatButtonModule } from '@angular/material/button';
       </mat-card-actions>
     </mat-card>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .seasonal-card {
       max-width: 350px;

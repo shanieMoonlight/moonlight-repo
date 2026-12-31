@@ -18,7 +18,6 @@ import { API_ROUTES } from './config/route-data';
     ApiNavbarComponent
   ],
   templateUrl: './api.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./api.component.scss'],
 })
 export class ApiComponent implements OnInit {

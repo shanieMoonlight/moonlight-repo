@@ -20,7 +20,6 @@ import { MatIconModule } from '@angular/material/icon';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     :host {
       width: 100%;

@@ -9,7 +9,6 @@ import { SbDarkModeToggleMatComponent, SbThemePickerMatComponent } from '@spider
     SbThemePickerMatComponent,],
   selector: 'scratch-pad-root',
   templateUrl: './app.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.scss',
 })
 export class App {

@@ -15,7 +15,6 @@ import { HighlightModule } from 'ngx-highlightjs';
     HighlightModule
   ],
   templateUrl: './mutli-theme-demo.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './multi-theme-demo.component.scss'
 })
 export class MultiThemeApiDemoComponent {

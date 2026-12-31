@@ -9,7 +9,6 @@ import { SbClickOutsideDirective } from './click-outside.directive';
     <div id="outside">Outside</div>
   `,
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SbClickOutsideDirective]
 })
 class TestHostComponent {

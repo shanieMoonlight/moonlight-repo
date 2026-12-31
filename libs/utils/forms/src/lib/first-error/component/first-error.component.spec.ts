@@ -14,7 +14,6 @@ import { NgTemplateOutlet } from '@angular/common';
     </ng-template>
   `,
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FirstErrorMatComponent, NgTemplateOutlet, MatFormFieldModule]
 })
 class HostComponent {

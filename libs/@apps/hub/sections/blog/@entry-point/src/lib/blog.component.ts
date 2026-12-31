@@ -17,7 +17,6 @@ import { SeoService } from '@spider-baby/utils-seo';
   providers: [],
   selector: 'sb-hub-blog-root',
   templateUrl: './blog.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './blog.component.scss',
 })
 export class HubBlogComponent implements OnInit, OnDestroy {

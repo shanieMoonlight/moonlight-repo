@@ -23,7 +23,6 @@ import {MatProgressBarModule} from '@angular/material/progress-bar';
     MatProgressBarModule
   ],
   templateUrl: './search.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./search.component.scss']
 })
 export class SearchComponent implements OnInit {

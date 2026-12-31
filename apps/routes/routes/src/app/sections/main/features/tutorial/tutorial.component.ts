@@ -10,7 +10,6 @@ console.log(AppRouteDefs.routes.admin.products.route('new-product'));
   templateUrl: './tutorial.component.html',
   styleUrls: [ './tutorial.component.scss'],
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     HighlightModule,

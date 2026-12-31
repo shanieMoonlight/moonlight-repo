@@ -10,7 +10,6 @@ import { SeoService } from '@spider-baby/utils-seo';
   providers: [],
   selector: 'sb-hub-blog-features-hash',
   templateUrl: './hash.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './hash.component.scss',
 })
 export class HubBlogHashComponent {

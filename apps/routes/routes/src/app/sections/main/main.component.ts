@@ -17,7 +17,6 @@ import { MainNavbarComponent } from './ui/navbar/navbar.component';
   providers: [],
   selector: 'rd-main-root',
   templateUrl: './main.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './main.component.scss',
 })
 export class MainComponent {

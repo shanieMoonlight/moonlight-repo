@@ -25,7 +25,6 @@ import { FileDownloadService } from '@spider-baby/utils-file-saver';
       </mat-dialog-actions>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .dialog-content {

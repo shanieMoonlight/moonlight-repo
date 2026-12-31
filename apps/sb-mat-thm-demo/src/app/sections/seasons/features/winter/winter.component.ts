@@ -125,7 +125,6 @@ import { Router } from '@angular/router';
       </div>
     </div>
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .season-page {
       max-width: 1200px;

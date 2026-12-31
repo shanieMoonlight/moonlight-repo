@@ -13,7 +13,6 @@ import { ThemeTransitionService } from '@spider-baby/material-theming/service';
       </div>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .transition-indicator {
       position: fixed;

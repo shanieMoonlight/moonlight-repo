@@ -328,7 +328,6 @@ import { SEASON_THEME_OPTIONS } from '../../../config/seasonal-theme.config';
       }
     }
   `],
-  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     trigger('highlightSection', [
       state('active', style({

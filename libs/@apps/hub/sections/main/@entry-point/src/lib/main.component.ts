@@ -20,7 +20,6 @@ import { HubAppRouteDefs } from '@sb-hub/app/route-definitions';
   providers: [],
   selector: 'hub-main-root',
   templateUrl: './main.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './main.component.scss',
 })
 export class HubMainComponent implements OnInit, OnDestroy{

@@ -12,7 +12,6 @@ import { PROD_ADMIN_THEME_CONFIG } from './config/prod-admin-theme.config';
   providers: [],
   selector: 'rd-product-admin-root',
   templateUrl: './product-admin.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './product-admin.component.scss',
 })
 export class ProductAdminComponent implements OnDestroy {

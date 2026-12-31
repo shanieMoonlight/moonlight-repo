@@ -7,7 +7,6 @@ import { RouterModule } from '@angular/router';
   imports: [RouterModule],
   selector: 'hub-root',
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss'
 })
 export class AppComponent {

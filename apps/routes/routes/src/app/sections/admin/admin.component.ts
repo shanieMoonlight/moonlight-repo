@@ -19,7 +19,6 @@ import { AdminNavbarComponent } from './ui/navbar/navbar.component';
   providers: [],
   selector: 'rd-admin-root',
   templateUrl: './admin.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './admin.component.scss',
 })
 export class AdminComponent implements OnDestroy {

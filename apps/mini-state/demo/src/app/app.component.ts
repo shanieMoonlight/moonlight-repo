@@ -12,7 +12,6 @@ import { filter } from 'rxjs/operators';
   ],
   selector: 'sb-root',
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit {

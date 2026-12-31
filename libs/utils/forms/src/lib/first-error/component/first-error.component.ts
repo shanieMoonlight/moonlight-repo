@@ -21,7 +21,6 @@ import { AbstractControl } from "@angular/forms";
         }
     }
   `,
-  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     :host {
       display: block;
