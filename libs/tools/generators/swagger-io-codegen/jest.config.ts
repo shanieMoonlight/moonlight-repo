@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'spider-baby-generators-swagger-io-codegen',
   preset: '../../../../jest.preset.js',
   testEnvironment: 'node',

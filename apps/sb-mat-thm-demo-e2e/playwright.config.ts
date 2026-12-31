@@ -24,9 +24,9 @@ export default defineConfig({
   },
   /* Run your local dev server before starting the tests */
   webServer: {
-    command: 'npx nx run spider-baby-mat-theming:serve',
+    command: 'npx nx run spider-baby-mat-theming-demo:serve',
     url: 'http://localhost:4201',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env['CI'],
     cwd: workspaceRoot,
   },
   projects: [

@@ -2,6 +2,11 @@
   "terminal.integrated.cwd": "${workspaceFolder}",
   "eslint.validate": ["json"],
   "nxConsole.generateAiAgentRules": true,
+  "jest.rootPath": ".",
+  "jest.jestCommandLine": "npx jest --config ./jest.config.ts",
+  "jest.runMode": "on-demand",
+  "jest.useJest30": true,
+  "jest.debugMode": true,
   "chat.mcp.serverSampling": {
     "moonlight-repo/.vscode/mcp.json: angular-cli": {
       "allowedModels": [

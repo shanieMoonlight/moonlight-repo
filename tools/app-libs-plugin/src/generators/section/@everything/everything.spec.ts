@@ -7,11 +7,26 @@ import { sectionEverythingGenerator } from './everything';
 
 // Mock the imported generator functions.
 // These mocks must be at the top level of your test file, before any describe/it blocks.
-jest.mock('../config/config', () => jest.fn().mockResolvedValue(undefined));
-jest.mock('../entry-point/entry-point', () => jest.fn().mockResolvedValue(undefined));
-jest.mock('../features/home/feature-home', () => jest.fn().mockResolvedValue(undefined));
-jest.mock('../route-defs/route-defs', () => jest.fn().mockResolvedValue(undefined));
-jest.mock('../ui/nav/ui-nav', () => jest.fn().mockResolvedValue(undefined));
+jest.mock('../config/config', () => ({
+  __esModule: true,
+  default: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('../entry-point/entry-point', () => ({
+  __esModule: true,
+  default: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('../features/home/feature-home', () => ({
+  __esModule: true,
+  default: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('../route-defs/route-defs', () => ({
+  __esModule: true,
+  default: jest.fn().mockResolvedValue(undefined),
+}));
+jest.mock('../ui/nav/ui-nav', () => ({
+  __esModule: true,
+  default: jest.fn().mockResolvedValue(undefined),
+}));
 
 // Now, when you import these, you'll get the mocked versions.
 import sectionConfigGenerator from '../config/config';

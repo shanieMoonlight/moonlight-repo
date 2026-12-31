@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'swagger-codegen-plugin',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

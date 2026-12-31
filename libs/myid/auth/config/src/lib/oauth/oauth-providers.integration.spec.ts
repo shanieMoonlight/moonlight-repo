@@ -1,5 +1,6 @@
 import { Injector } from '@angular/core';
 import { PLATFORM_ID } from '@angular/core';
+import { SOCIAL_AUTH_CONFIG } from '@abacritt/angularx-social-login';
 import { MyIdOAuth } from './oauth-providers';
 import { MYID_HAS_GOOGLE, MYID_GOOGLE_PROVIDER, MYID_HAS_FACEBOOK, MYID_FACEBOOK_PROVIDER, MYID_HAS_AMAZON, MYID_AMAZON_PROVIDER } from './tokens';
 
@@ -36,7 +37,7 @@ describe('oath-providers integration (DI)', () => {
     expect(aMeta.displayName).toBe('Amazon');
 
     // Also verify the SocialAuthServiceConfig that was registered by the helper
-    const authConfig = injector.get('SocialAuthServiceConfig' as any) as any;
+    const authConfig = injector.get(SOCIAL_AUTH_CONFIG as any) as any;
     expect(authConfig).toBeDefined();
     expect(Array.isArray(authConfig.providers)).toBe(true);
     const ids = authConfig.providers.map((p: any) => p.id);

@@ -28,7 +28,7 @@ moduleNameMapper: {
   '^@spider-baby/utils-memoization$': '<rootDir>/../../../utils/memoization/src/index.ts',
 },
   transformIgnorePatterns: [
-    // 'node_modules/(?!.*\\.mjs$)',
+    // 'node_modules/(?!.*\\.mjs$|@material/material-color-utilities)',
     // 'node_modules/(?!(\\@spider-baby|@material/material-color-utilities)/)'transformIgnorePatterns: [
     // 'node_modules/(?!@angular|@material/material-color-utilities|ngx-highlightjs)'
   'node_modules/(?!@angular|@material/material-color-utilities|ngx-highlightjs|@testing-library|@spider-baby)'

@@ -7,7 +7,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ActivatedRoute, convertToParamMap, ParamMap } from '@angular/router';
 import { BehaviorSubject, of, Subject } from 'rxjs';
-import { SocialAuthService } from '@abacritt/angularx-social-login';
+import { SOCIAL_AUTH_CONFIG, SocialAuthService } from '@abacritt/angularx-social-login';
 import { ComponentRef, Directive, Input } from '@angular/core';
 import { RegisterCustomerStateService } from './register.state.service';
 
@@ -83,7 +83,7 @@ describe('RegisterComponent', () => {
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: SocialAuthService, useValue: mockSocialAuth },
         { provide: RegisterCustomerStateService, useValue: mockState },
-        { provide: 'SocialAuthServiceConfig', useValue: mockSocialAuthServiceConfig }
+        { provide: SOCIAL_AUTH_CONFIG, useValue: mockSocialAuthServiceConfig }
       ]
     }).compileComponents();
 

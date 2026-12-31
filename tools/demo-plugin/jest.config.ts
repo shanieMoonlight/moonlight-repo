@@ -1,7 +1,8 @@
-export default {
+module.exports = {
   displayName: 'demo-plugin',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',
+  testPathIgnorePatterns: ['[\\\\/]generators[\\\\/](?:.*[\\\\/])?files[\\\\/]'],
   transform: {
     '^.+\\.[tj]s$': ['ts-jest', { tsconfig: '<rootDir>/tsconfig.spec.json' }],
   },

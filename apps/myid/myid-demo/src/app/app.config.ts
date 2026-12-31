@@ -15,6 +15,7 @@ import { THEME_CONFIG } from './config/app-theme.config';
 import { SEO_CONFIG } from './config/seo.config';
 import { authHttpInterceptors } from './shared/auth/interceptors/auth-http-interceptors';
 import { SocialAuthSetupFactory } from './config/oauth.config.factory';
+import { SocialAuthSetup } from './config/oauth.config';
 
 export const appConfig: ApplicationConfig = {
   providers: [

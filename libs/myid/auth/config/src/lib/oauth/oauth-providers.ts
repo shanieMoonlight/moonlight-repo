@@ -1,5 +1,5 @@
 export type OauthProviders = 'google' | 'facebook' | 'amazon';
-import { GoogleLoginProvider, FacebookLoginProvider, AmazonLoginProvider, SocialAuthServiceConfig } from '@abacritt/angularx-social-login';
+import { GoogleLoginProvider, FacebookLoginProvider, AmazonLoginProvider, SocialAuthServiceConfig, SOCIAL_AUTH_CONFIG } from '@abacritt/angularx-social-login';
 import { Provider, PLATFORM_ID } from '@angular/core';
 import { MyIdOauthProviderDef, MYID_HAS_GOOGLE, MYID_HAS_FACEBOOK, MYID_HAS_AMAZON, MYID_GOOGLE_PROVIDER, MYID_FACEBOOK_PROVIDER, MYID_AMAZON_PROVIDER, MyIdOauthProviderId } from './tokens';
 import { isPlatformBrowser } from '@angular/common';
@@ -32,7 +32,7 @@ function provideMyIdSocialLogin(
 
     return [
         {
-            provide: 'SocialAuthServiceConfig',
+            provide: SOCIAL_AUTH_CONFIG,
             useFactory: (platformId: Object) => {
                 const isBrowser = isPlatformBrowser(platformId);
 

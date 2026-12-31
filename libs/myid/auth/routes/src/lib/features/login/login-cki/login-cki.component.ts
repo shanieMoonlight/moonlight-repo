@@ -12,6 +12,7 @@ import { SbButtonAmazonLoginComponent } from '../buttons/amazon/btn-amazon-login
 import { SbButtonFacebookLoginComponent } from '../buttons/facebook/btn-facebook-login.component';
 import { SbButtonGoogleLoginComponent } from '../buttons/google/btn-google-login.component';
 import { LoginCkiStateService } from './login-cki.state.service';
+import { SbButtonMicrosoftLoginComponent } from '../buttons/microsoft/btn-microsoft-login.component';
 
 @Component({
   selector: 'sb-login-cki',
@@ -22,8 +23,9 @@ import { LoginCkiStateService } from './login-cki.state.service';
     ForgotPwdModalComponent,
     SbButtonFacebookLoginComponent,
     SbButtonAmazonLoginComponent,
-    SbButtonGoogleLoginComponent
-  ],
+    SbButtonGoogleLoginComponent,
+    SbButtonMicrosoftLoginComponent
+],
   providers: [LoginCkiStateService],
   templateUrl: './login-cki.component.html',
   styleUrl: './login-cki.component.scss',
@@ -32,7 +34,7 @@ import { LoginCkiStateService } from './login-cki.state.service';
 export class LoginCkiComponent implements OnInit {
 
   private _state = inject(LoginCkiStateService)
-  // private _socialAuth = inject(SocialAuthService)
+  private _socialAuth = inject(SocialAuthService)
   private _router = inject(MyIdRouter)
   private _destroyRef = inject(DestroyRef)
   private _platformId = inject(PLATFORM_ID)
@@ -87,51 +89,51 @@ export class LoginCkiComponent implements OnInit {
     if (!this._isBrowser)
       return
 
-    // this._socialAuth.authState
-    //   .pipe(takeUntilDestroyed(this._destroyRef))
-    //   .subscribe((socialUser) => {
-    //     devConsole.log('socialUser', socialUser);
+    this._socialAuth.authState
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe((socialUser) => {
+        devConsole.log('socialUser', socialUser);
 
-    //     if (socialUser) {
-    //       const provider = socialUser.provider;
-    //       devConsole.log(`Social login successful from provider: ${provider}`, socialUser);
+        if (socialUser) {
+          const provider = socialUser.provider;
+          devConsole.log(`Social login successful from provider: ${provider}`, socialUser);
 
-    //       switch (provider) {
-    //         case GoogleLoginProvider.PROVIDER_ID:
-    //           devConsole.log('Google social login response', socialUser);
-    //           this._state.loginGoogleCookie(socialUser);
-    //           break;
-    //         case FacebookLoginProvider.PROVIDER_ID:
-    //           devConsole.log('Facebook social login response', socialUser);
-    //           this._state.loginFacebookCookie({
-    //             ...socialUser,
-    //             authToken: socialUser.authToken ?? '' //Can't be undefined here
+          switch (provider) {
+            case GoogleLoginProvider.PROVIDER_ID:
+              devConsole.log('Google social login response', socialUser);
+              this._state.loginGoogleCookie(socialUser);
+              break;
+            case FacebookLoginProvider.PROVIDER_ID:
+              devConsole.log('Facebook social login response', socialUser);
+              this._state.loginFacebookCookie({
+                ...socialUser,
+                authToken: socialUser.authToken ?? '' //Can't be undefined here
 
-    //           });
-    //           break;
-    //         case AmazonLoginProvider.PROVIDER_ID:
-    //           devConsole.log('Amazon social login response', socialUser);
-    //           this._state.loginAmazonCookie({
-    //             ...socialUser,
-    //             authToken: socialUser.authToken ?? '' //Can't be undefined here
+              });
+              break;
+            case AmazonLoginProvider.PROVIDER_ID:
+              devConsole.log('Amazon social login response', socialUser);
+              this._state.loginAmazonCookie({
+                ...socialUser,
+                authToken: socialUser.authToken ?? '' //Can't be undefined here
 
-    //           });
-    //           break;
-    //         case MicrosoftLoginProvider.PROVIDER_ID:
-    //           devConsole.log('Microsoft social login response', socialUser);
-    //           this._state.loginMicrosoftCookie({
-    //             ...socialUser,
-    //             authToken: socialUser.authToken ?? '' //Can't be undefined here
+              });
+              break;
+            case MicrosoftLoginProvider.PROVIDER_ID:
+              devConsole.log('Microsoft social login response', socialUser);
+              this._state.loginMicrosoftCookie({
+                ...socialUser,
+                authToken: socialUser.authToken ?? '' //Can't be undefined here
 
-    //           });
-    //           break;
-    //         default:
-    //           devConsole.warn('Unsupported social login provider:', provider);
-    //           return;
-    //       }
+              });
+              break;
+            default:
+              devConsole.warn('Unsupported social login provider:', provider);
+              return;
+          }
 
-    //     }
-    //   })
+        }
+      })
   }
 
 

@@ -1,6 +1,6 @@
 import { MyIdOAuth } from './oauth-providers';
 import { MYID_HAS_GOOGLE, MYID_GOOGLE_PROVIDER, MYID_HAS_FACEBOOK, MYID_FACEBOOK_PROVIDER, MYID_HAS_AMAZON, MYID_AMAZON_PROVIDER } from './tokens';
-import { GoogleLoginProvider, FacebookLoginProvider, AmazonLoginProvider } from '@abacritt/angularx-social-login';
+import { GoogleLoginProvider, FacebookLoginProvider, AmazonLoginProvider, SOCIAL_AUTH_CONFIG } from '@abacritt/angularx-social-login';
 import { makePerProviderTokens } from './oauth-providers.internal';
 
 describe('oath-providers convenience helper', () => {
@@ -8,7 +8,7 @@ describe('oath-providers convenience helper', () => {
     const providers = MyIdOAuth.provideLogins('google-client-id') as any[];
 
     // Expect the SocialAuthServiceConfig provider to be present
-    const configProvider = providers.find((p: any) => p && p.provide === 'SocialAuthServiceConfig');
+    const configProvider = providers.find((p: any) => p && p.provide === SOCIAL_AUTH_CONFIG);
     expect(configProvider).toBeDefined();
 
     // Expect per-provider token providers for Google to be present
@@ -29,7 +29,7 @@ describe('oath-providers convenience helper', () => {
 
   it('SocialAuthServiceConfig factory constructs providers only on browser', () => {
     const providers = MyIdOAuth.provideLogins('g-id', 'f-id') as any[];
-    const configProvider: any = providers.find((p: any) => p && p.provide === 'SocialAuthServiceConfig');
+    const configProvider: any = providers.find((p: any) => p && p.provide === SOCIAL_AUTH_CONFIG);
     expect(configProvider).toBeDefined();
 
     // Simulate server (non-browser)

@@ -18,7 +18,8 @@ const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID_HERE';
 bootstrapApplication(AppComponent, {
   providers: [
     // Configure only Google login at bootstrap using the builder API
-    provideZoneChangeDetection(),...MyIdOAuthBuilder.create()
+    provideZoneChangeDetection(),
+    ...MyIdOAuthBuilder.create()
       .provideGoogleLogin(GOOGLE_CLIENT_ID)
       .buildProviders()
   ]

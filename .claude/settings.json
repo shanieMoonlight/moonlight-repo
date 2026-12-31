@@ -2,8 +2,8 @@
   "extraKnownMarketplaces": {
     "nx-plugins": {
       "source": {
-        "source": "url",
-        "url": "https://raw.githubusercontent.com/nrwl/nx-ai-agents-config/main/plugins/.claude-plugin/marketplace.json"
+        "source": "github",
+        "repo": "nrwl/nx-ai-agents-config"
       }
     }
   },
@@ -13,11 +13,20 @@
   },
   "sandbox": {
     "filesystem": {
-      "allowRead": ["/tmp/.nx", "~/.nx"],
-      "allowWrite": ["/tmp/.nx", "~/.nx"]
+      "allowRead": [
+        "/tmp/.nx",
+        "~/.nx"
+      ],
+      "allowWrite": [
+        "/tmp/.nx",
+        "~/.nx"
+      ]
     },
     "network": {
-      "allowUnixSockets": ["/tmp/.nx", "~/.nx"]
+      "allowUnixSockets": [
+        "/tmp/.nx",
+        "~/.nx"
+      ]
     }
   }
 }

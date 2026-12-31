@@ -22,10 +22,9 @@ jest.mock('@firebase/app', () => {
 // --- Mock @angular/fire/analytics ---
 // Mock the specific logEvent function from this module
 jest.mock('@angular/fire/analytics', () => {
-  const original = jest.requireActual('@angular/fire/analytics');
   return {
-    ...original, // Keep other exports like the Analytics token
-    logEvent: jest.fn(), // Mock the logEvent function
+    Analytics: class Analytics {},
+    logEvent: jest.fn(),
   };
 });
 

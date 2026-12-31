@@ -1,4 +1,4 @@
-import { AmazonLoginProvider, FacebookLoginProvider, GoogleLoginProvider, SocialAuthServiceConfig ,SocialLoginModule} from '@abacritt/angularx-social-login';
+import { AmazonLoginProvider, FacebookLoginProvider, GoogleLoginProvider, SOCIAL_AUTH_CONFIG, SocialAuthServiceConfig } from '@abacritt/angularx-social-login';
 import { Provider } from '@angular/core';
 import { environment } from '../../environments/environment';
 
@@ -31,7 +31,7 @@ export class SocialAuthSetup {
   static provideSocialLoginConfig(): Provider[] {
     return [
       {
-        provide: 'SocialAuthServiceConfig',
+        provide: SOCIAL_AUTH_CONFIG,
         useValue: {
           autoLogin: false,
           lang: 'en',

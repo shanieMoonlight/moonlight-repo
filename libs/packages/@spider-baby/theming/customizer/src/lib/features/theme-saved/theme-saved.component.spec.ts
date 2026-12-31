@@ -15,7 +15,7 @@ import { SbThemeAvatarComponent } from  '@spider-baby/material-theming/ui'; // I
   selector: 'sb-theme-avatar',
   template: '<div data-testid="mock-theme-avatar"></div>',
   standalone: true,
-  inputs: ['theme'],
+  inputs: ['theme', 'isCircle'],
 })
 class MockSbThemeAvatarComponent {}
 

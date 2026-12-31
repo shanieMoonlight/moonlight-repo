@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   displayName: 'spider-baby-generators-utils',
   preset: '../../../../jest.preset.js',
   testEnvironment: 'node',

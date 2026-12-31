@@ -1,4 +1,4 @@
-import { SocialAuthServiceConfig } from "@abacritt/angularx-social-login";
+import { SOCIAL_AUTH_CONFIG, SocialAuthServiceConfig } from "@abacritt/angularx-social-login";
 import { isPlatformBrowser } from "@angular/common";
 import { PLATFORM_ID, Provider } from "@angular/core";
 import { buildAmazonProvider, buildFacebookProvider, buildGoogleProvider, makePerProviderTokens } from "./oauth-providers.internal";
@@ -95,7 +95,7 @@ export class MyIdOAuthBuilder {
 
         return [
             {
-                provide: 'SocialAuthServiceConfig',
+                provide: SOCIAL_AUTH_CONFIG,
                 useFactory: (platformId: Object) => {
                     const isBrowser = isPlatformBrowser(platformId);
 

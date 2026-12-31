@@ -1,5 +1,6 @@
 import { MyIdOAuthBuilder } from './oauth-providers.builder';
 import { MYID_HAS_GOOGLE, MYID_HAS_FACEBOOK, MYID_HAS_AMAZON } from './tokens';
+import { SOCIAL_AUTH_CONFIG } from '@abacritt/angularx-social-login';
 
 describe('MyIdOAuthBuilder', () => {
   it('registers token providers for configured providers', () => {
@@ -19,7 +20,7 @@ describe('MyIdOAuthBuilder', () => {
       .provideFacebookLogin('fb-id')
       .buildProviders();
 
-    const authProv = providers.find((p: any) => p.provide === 'SocialAuthServiceConfig') as any;
+    const authProv = providers.find((p: any) => p.provide === SOCIAL_AUTH_CONFIG) as any;
     expect(authProv).toBeDefined();
 
     // Simulate server platform -> should not construct third-party providers
@@ -36,7 +37,7 @@ describe('MyIdOAuthBuilder', () => {
       .provideAmazonLogin('amazon-id')
       .buildProviders();
 
-    const authProv = providers.find((p: any) => p.provide === 'SocialAuthServiceConfig') as any;
+    const authProv = providers.find((p: any) => p.provide === SOCIAL_AUTH_CONFIG) as any;
     expect(authProv).toBeDefined();
 
     // Simulate browser platform -> builder should construct provider instances
