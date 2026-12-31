@@ -1,5 +1,5 @@
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatTooltipHarness } from '@angular/material/tooltip/testing';
@@ -8,12 +8,12 @@ import { SbCurrentThemeBannerComponent } from './current-theme-banner.component'
 
 // Create a test host component to properly set the input
 @Component({
-  template: `<sb-current-theme-banner [withTooltips]="showTooltips"></sb-current-theme-banner>`,
+  template: `<sb-current-theme-banner [withTooltips]="showTooltips()"></sb-current-theme-banner>`,
   imports: [SbCurrentThemeBannerComponent],
   standalone: true
 })
 class TestHostComponent {
-  showTooltips = false;
+  showTooltips = signal(false);
 }
 
 describe('SbCurrentThemeBannerComponent', () => {
@@ -69,7 +69,7 @@ it('should not show tooltips by default0', async () => {
 
 it('should show tooltips when withTooltips is true0', async () => {
   // Enable tooltips
-  hostComponent.showTooltips = true;
+  hostComponent.showTooltips.set(true);
   fixture.detectChanges();
 
   const loader = TestbedHarnessEnvironment.loader(fixture);

@@ -2,13 +2,7 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { AUTH_HEADER, jwtInterceptorFn, TOKEN_PREFIX } from './jwt.interceptor';
-
-jest.mock('@angular/core', () => ({
-  ...jest.requireActual('@angular/core'),
-  inject: jest.fn()
-}));
-
-const { inject } = require('@angular/core');
+import { JwtStorageService } from '@spider-baby/auth-jwt-utils/storage';
 
 describe('jwtInterceptorFn', () => {
   let httpTestingController: HttpTestingController;
@@ -19,12 +13,12 @@ describe('jwtInterceptorFn', () => {
   beforeEach(() => {
     mockJwtStore = { getStoredToken: jest.fn() };
     next = jest.fn();
-    inject.mockReturnValue(mockJwtStore);
        TestBed.configureTestingModule({
       providers: [
         // Register your interceptor function using withInterceptors
         provideHttpClient(withInterceptors([jwtInterceptorFn])),
         provideHttpClientTesting(), // Provides HttpTestingController
+        { provide: JwtStorageService, useValue: mockJwtStore },
       ],
     });
 
@@ -93,7 +87,6 @@ describe('jwtInterceptorFn', () => {
     mockJwtStore.getStoredToken.mockReturnValue(mockToken);
 
     httpClient.get('/api/data', { headers: { 'X-Custom-Header': 'test-value' } }).subscribe();
-
     const req = httpTestingController.expectOne('/api/data');
 
     expect(req.request.headers.has('X-Custom-Header')).toBe(true);

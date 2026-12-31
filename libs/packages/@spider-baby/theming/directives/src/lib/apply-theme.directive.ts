@@ -28,6 +28,7 @@ export class SbApplyThemeDirective {
    */
   @Input('sbApplyTheme')
   set theme(val: ThemeOption | undefined | null) {
+    console.log('Applying theme:', val);
     if (val) {
       this._themeService.applyTheme(
         val,

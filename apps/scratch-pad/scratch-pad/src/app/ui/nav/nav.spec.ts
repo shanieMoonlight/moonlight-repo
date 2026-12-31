@@ -1,18 +1,18 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterTestingModule } from '@angular/router/testing';
-import { MptNavbar } from './nav';
+import { ScratchPadNavbar } from './nav';
 
-describe('MptNavbar', () => {
-  let fixture: ComponentFixture<MptNavbar>;
-  let component: MptNavbar;
+describe('ScratchPadNavbar', () => {
+  let fixture: ComponentFixture<ScratchPadNavbar>;
+  let component: ScratchPadNavbar;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MptNavbar, RouterTestingModule],
+      imports: [ScratchPadNavbar, RouterTestingModule],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MptNavbar);
+    fixture = TestBed.createComponent(ScratchPadNavbar);
     component = fixture.componentInstance;
   });
 
@@ -30,7 +30,7 @@ describe('MptNavbar', () => {
 
     const titleEl = fixture.debugElement.query(By.css('.center .title'))?.nativeElement as HTMLElement;
     expect(titleEl).toBeTruthy();
-    expect(titleEl.textContent?.trim()).toBe('Empathy Test');
+    expect(titleEl.textContent?.trim()).toBe('Scratch Pad');
   });
 
   it('accepts `logo` and `title` inputs', () => {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Signal, signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { By } from '@angular/platform-browser';
@@ -7,19 +7,19 @@ import { SbThemeBannerComponent } from './theme-banner.component';
 
 // Create a test host component to properly set the input
 @Component({
-  template: `<sb-theme-banner [theme]="theme"></sb-theme-banner>`,
+  template: `<sb-theme-banner [theme]="theme()"></sb-theme-banner>`,
   imports: [SbThemeBannerComponent],
   standalone: true
 })
 class TestHostComponent {
-  theme: ThemeOption = {
+  theme: WritableSignal<ThemeOption> = signal(  {
     value: 'test-theme',
     label: 'Test Theme',
     primaryColor: '#FF0000',
     secondaryColor: '#00FF00',
     tertiaryColor: '#0000FF',
     darkMode: 'light'
-  } as ThemeOption;
+  } as ThemeOption)
 }
 
 // Helper function to convert HEX to RGB for test comparisons
@@ -60,7 +60,7 @@ describe('SbThemeBannerComponent', () => {
     component = fixture.debugElement.query(By.directive(SbThemeBannerComponent)).componentInstance;
 
     // Make sure to use the host component's theme
-    hostComponent.theme = mockTheme;
+    hostComponent.theme.set(mockTheme);
     fixture.detectChanges();
   });
 
@@ -97,7 +97,7 @@ describe('SbThemeBannerComponent', () => {
       tertiaryColor: '#ABCDEF'
     } as ThemeOption;
 
-    hostComponent.theme = newTheme;
+    hostComponent.theme.set(newTheme);
     fixture.detectChanges();
 
     const leftSection = fixture.debugElement.query(By.css('.left')).nativeElement;
@@ -115,7 +115,7 @@ describe('SbThemeBannerComponent', () => {
       tertiaryColor: ''
     } as ThemeOption;
 
-    hostComponent.theme = themeWithoutTertiary;
+    hostComponent.theme.set(themeWithoutTertiary);
     fixture.detectChanges();
 
     const rightSection = fixture.debugElement.query(By.css('.right')).nativeElement;

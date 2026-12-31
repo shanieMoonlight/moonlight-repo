@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ThemeOption } from '@spider-baby/material-theming/config';
@@ -11,15 +11,28 @@ const mockSbThemeService = {
   applyThemeByValue: jest.fn()
 };
 
+const themeOption_1 = ThemeOption.create({
+  value: 'initial-theme-1',
+  label: 'Initial Theme 1',
+  primaryColor: '#FF0000',
+  secondaryColor: '#00FF00'
+})
+const themeOption_2 = ThemeOption.create({
+        value: 'initial-theme-2',
+        label: 'Initial Theme 2',
+        primaryColor: '#0000FF', 
+        secondaryColor: '#FFFF00'
+})
+
 // Test component with string value
 @Component({
   selector: 'sb-test-string-component', // Add unique selector
   standalone: true, // Make it standalone
   imports: [SbApplyThemeDirective], // Import the directive
-  template: `<div [sbApplyTheme]="themeValue"></div>`
+  template: `<div [sbApplyTheme]="themeValue()"></div>`
 })
-class TestStringComponent {
-  themeValue = 'material-light';
+class TestThemeComponent {
+  themeValue = signal(themeOption_1);
 }
 
 // Test component with number value
@@ -27,10 +40,10 @@ class TestStringComponent {
   selector: 'sb-test-number-component', // Add unique selector
   standalone: true, // Make it standalone
   imports: [SbApplyThemeDirective], // Import the directive
-  template: `<div [sbApplyTheme]="themeNumber"></div>`
+  template: `<div [sbApplyTheme]="themeNumber()"></div>`
 })
 class TestNumberComponent {
-  themeNumber = 42;
+  themeNumber = signal(themeOption_2);
 }
 
 // Test component with ThemeOption object
@@ -50,14 +63,14 @@ class TestObjectComponent {
   });
 }
 
-// Test component with attribute syntax
-@Component({
-  selector: 'sb-test-attribute-component', // Add unique selector
-  standalone: true, // Make it standalone
-  imports: [SbApplyThemeDirective], // Import the directive
-  template: `<div sbApplyTheme="attribute-theme"></div>`
-})
-class TestAttributeComponent {}
+// // Test component with attribute syntax
+// @Component({
+//   selector: 'sb-test-attribute-component', // Add unique selector
+//   standalone: true, // Make it standalone
+//   imports: [SbApplyThemeDirective], // Import the directive
+//   template: `<div sbApplyTheme="attribute-theme"></div>`
+// })
+// class TestAttributeComponent { }
 
 // Test component with undefined value
 @Component({
@@ -76,30 +89,30 @@ describe('SbApplyThemeDirective', () => {
       // Remove the declarations array since we're using standalone components
       imports: [
         // Import the standalone components instead of declaring them
-        TestStringComponent,
+        TestThemeComponent,
         TestNumberComponent,
         TestObjectComponent,
-        TestAttributeComponent,
+        // TestAttributeComponent,
         TestUndefinedComponent
       ],
       providers: [
         { provide: SbThemeService, useValue: mockSbThemeService }
       ]
     });
-    
+
     // Reset mock function calls before each test
     jest.clearAllMocks();
   });
 
- 
+
 
   it('should apply theme when ThemeOption object is provided', () => {
     const fixture = TestBed.createComponent(TestObjectComponent);
     fixture.detectChanges();
-    
+
     const element = fixture.debugElement.query(By.css('div')).nativeElement;
     const themeObject = fixture.componentInstance.themeObject;
-    
+
     expect(mockSbThemeService.applyTheme).toHaveBeenCalledWith(
       themeObject,
       element
@@ -111,24 +124,21 @@ describe('SbApplyThemeDirective', () => {
   it('should not call any theme methods when value is undefined', () => {
     const fixture = TestBed.createComponent(TestUndefinedComponent);
     fixture.detectChanges();
-    
+
     expect(mockSbThemeService.applyTheme).not.toHaveBeenCalled();
-    });
+  });
 
   it('should respond to input changes', () => {
-    const fixture = TestBed.createComponent(TestStringComponent);
+    const fixture = TestBed.createComponent(TestThemeComponent);
     fixture.detectChanges();
-    
+
     // First call with initial value
     expect(mockSbThemeService.applyTheme).toHaveBeenCalledTimes(1);
-    
+
     // Change the input value
-    fixture.componentInstance.themeValue = 'material-dark';
-    fixture.detectChanges();
-    
-    const element = fixture.debugElement.query(By.css('div')).nativeElement;
-    
-    // Should have been called again with new value
+ fixture.componentInstance.themeValue.set(themeOption_2);
+fixture.detectChanges();
+
     expect(mockSbThemeService.applyTheme).toHaveBeenCalledTimes(2);
   });
 });
