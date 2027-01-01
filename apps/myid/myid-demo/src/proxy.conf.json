@@ -1,0 +1,7 @@
+{
+  "/identity": {
+    "target": "https://localhost:44439",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

@@ -9,6 +9,7 @@ export class SocialAuthSetupFactory {
       .provideGoogleLogin(environment.oauth.google.client_id)
       .provideFacebookLogin(environment.oauth.faceBook.client_id)
       .provideAmazonLogin(environment.oauth.amazon.client_id)
+      .provideMicrosoftLogin(environment.oauth.microsoft.client_id)
       .buildProviders();
   }
   

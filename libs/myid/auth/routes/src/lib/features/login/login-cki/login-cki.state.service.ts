@@ -3,7 +3,7 @@ import { computed, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { MiniStateBuilder, MiniStateCombined } from '@spider-baby/mini-state';
-import { MYID_HAS_AMAZON, MYID_HAS_FACEBOOK, MYID_HAS_GOOGLE } from '@spider-baby/myid-auth/config';
+import { MYID_HAS_AMAZON, MYID_HAS_FACEBOOK, MYID_HAS_GOOGLE, MYID_HAS_MICROSOFT } from '@spider-baby/myid-auth/config';
 import { LoginService } from '@spider-baby/myid-auth/services';
 import { MyIdRouteInfo } from '@spider-baby/myid-auth/utils';
 import { AccountIoService, PreconditionRequiredError } from '@spider-baby/myid-io';
@@ -64,6 +64,9 @@ export class LoginCkiStateService {
 
   private _hasAmazonToken = inject(MYID_HAS_AMAZON, { optional: true }) ?? false;
   showAmazonLogin = computed(() => !!this._hasAmazonToken && this.canShowSocial());
+
+  private _hasMicrosoftToken = inject(MYID_HAS_MICROSOFT, { optional: true }) ?? false;
+  showMicrosoftLogin = computed(() => !!this._hasMicrosoftToken && this.canShowSocial());
 
 
 

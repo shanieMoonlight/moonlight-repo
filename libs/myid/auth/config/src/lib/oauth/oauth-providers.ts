@@ -1,9 +1,8 @@
-export type OauthProviders = 'google' | 'facebook' | 'amazon';
-import { GoogleLoginProvider, FacebookLoginProvider, AmazonLoginProvider, SocialAuthServiceConfig, SOCIAL_AUTH_CONFIG } from '@abacritt/angularx-social-login';
-import { Provider, PLATFORM_ID } from '@angular/core';
-import { MyIdOauthProviderDef, MYID_HAS_GOOGLE, MYID_HAS_FACEBOOK, MYID_HAS_AMAZON, MYID_GOOGLE_PROVIDER, MYID_FACEBOOK_PROVIDER, MYID_AMAZON_PROVIDER, MyIdOauthProviderId } from './tokens';
+import { SOCIAL_AUTH_CONFIG, SocialAuthServiceConfig } from '@abacritt/angularx-social-login';
 import { isPlatformBrowser } from '@angular/common';
-import { buildGoogleProvider, buildFacebookProvider, buildAmazonProvider, makePerProviderTokens } from './oauth-providers.internal';
+import { PLATFORM_ID, Provider } from '@angular/core';
+import { buildAmazonProvider, buildFacebookProvider, buildGoogleProvider, buildMicrosoftProvider, makePerProviderTokens } from './oauth-providers.internal';
+// export type OauthProviders = 'google' | 'facebook' | 'amazon';
 
 
 //-------------------------//
@@ -13,12 +12,16 @@ import { buildGoogleProvider, buildFacebookProvider, buildAmazonProvider, makePe
 
 //-------------------------//
 
+/**
+ * Provide social login configuration and per-provider tokens for MyId.
+ */
 function provideMyIdSocialLogin(
     googleClientId: string | undefined = undefined,
     faceBookClientId: string | undefined = undefined,
-    amazonClientId: string | undefined = undefined
+    amazonClientId: string | undefined = undefined,
+    microsoftClientId: string | undefined = undefined
 ): Provider[] {
-    
+
     const tokenProviders: Provider[] = [];
 
     if (googleClientId)
@@ -36,7 +39,7 @@ function provideMyIdSocialLogin(
             useFactory: (platformId: Object) => {
                 const isBrowser = isPlatformBrowser(platformId);
 
-              const providers: Array<any> = [];
+                const providers: Array<any> = [];
 
                 if (isBrowser) {
                     if (googleClientId)
@@ -45,6 +48,8 @@ function provideMyIdSocialLogin(
                         providers.push(buildFacebookProvider(faceBookClientId));
                     if (amazonClientId)
                         providers.push(buildAmazonProvider(amazonClientId));
+                    if (microsoftClientId)
+                        providers.push(buildMicrosoftProvider(microsoftClientId));
                 }
 
                 return {
@@ -97,12 +102,14 @@ export class MyIdOAuth {
      * @param googleClientId Google client id (optional)
      * @param faceBookClientId Facebook client id (optional)
      * @param amazonClientId Amazon client id (optional)
+     * @param microsoftClientId Microsoft client id (optional)
      * @returns `Provider[]` suitable for adding to an Angular `providers` array
      */
     static provideLogins(
         googleClientId?: string,
         faceBookClientId?: string,
-        amazonClientId?: string
+        amazonClientId?: string,
+        microsoftClientId?: string
     ): Provider[] {
         return provideMyIdSocialLogin(googleClientId, faceBookClientId, amazonClientId);
     }

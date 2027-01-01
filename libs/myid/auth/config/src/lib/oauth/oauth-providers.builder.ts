@@ -1,7 +1,7 @@
 import { SOCIAL_AUTH_CONFIG, SocialAuthServiceConfig } from "@abacritt/angularx-social-login";
 import { isPlatformBrowser } from "@angular/common";
 import { PLATFORM_ID, Provider } from "@angular/core";
-import { buildAmazonProvider, buildFacebookProvider, buildGoogleProvider, makePerProviderTokens } from "./oauth-providers.internal";
+import { buildAmazonProvider, buildFacebookProvider, buildGoogleProvider, buildMicrosoftProvider, makePerProviderTokens } from "./oauth-providers.internal";
 import { MyIdOauthProviderId } from "./tokens";
 
 
@@ -75,6 +75,21 @@ export class MyIdOAuthBuilder {
         this._providersData.push({ clientId, id: 'amazon' });
         return this;
     }
+
+    /**
+     * Build a Microsoft provider entry for `SocialAuthServiceConfig.providers`.
+     *
+     * Returns `{ id, provider }` where `provider` is an instance of
+     * `MicrosoftLoginProvider` configured with the supplied `clientId` and
+     * recommended options.
+     *
+     * @param clientId Microsoft OAuth client id
+     */
+    provideMicrosoftLogin(clientId: string) {
+        this._providersData.push({ clientId, id: 'microsoft' });
+        return this;
+    }
+
     //--------------------//
 
     /**
@@ -113,6 +128,10 @@ export class MyIdOAuthBuilder {
                         const amazonClientId = this.findClientId('amazon');
                         if (amazonClientId)
                             providers.push(buildAmazonProvider(amazonClientId));
+
+                        const microsoftClientId = this.findClientId('microsoft');
+                        if (microsoftClientId)
+                            providers.push(buildMicrosoftProvider(microsoftClientId));
                     }
 
                     return {

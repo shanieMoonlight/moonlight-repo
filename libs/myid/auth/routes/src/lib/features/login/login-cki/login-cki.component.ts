@@ -53,6 +53,7 @@ export class LoginCkiComponent implements OnInit {
   protected _showGoogle = this._state.showGoogleLogin
   protected _showFacebook = this._state.showFacebookLogin
   protected _showAmazon = this._state.showAmazonLogin
+  protected _showMicrosoft = this._state.showMicrosoftLogin
 
   protected _showForgotPwd = signal(false)
 
@@ -62,8 +63,8 @@ export class LoginCkiComponent implements OnInit {
   constructor() {
 
     // Ensure user is signed out from any previous social login sessions (browser only)
-    // if (this._isBrowser)
-    //   this._socialAuth.signOut()
+    if (this._isBrowser)
+      this._socialAuth.signOut()
 
     effect(() => {
       if (this._state.loginSuccess()) {

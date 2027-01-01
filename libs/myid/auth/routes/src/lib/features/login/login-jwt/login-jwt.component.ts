@@ -12,6 +12,7 @@ import { SbButtonAmazonLoginComponent } from '../buttons/amazon/btn-amazon-login
 import { SbButtonFacebookLoginComponent } from '../buttons/facebook/btn-facebook-login.component';
 import { SbButtonGoogleLoginComponent } from '../buttons/google/btn-google-login.component';
 import { LoginJwtStateService } from './login-jwt.state.service';
+import { SbButtonMicrosoftLoginComponent } from '../buttons/microsoft/btn-microsoft-login.component';
 
 @Component({
   selector: 'sb-login-jwt',
@@ -21,7 +22,8 @@ import { LoginJwtStateService } from './login-jwt.state.service';
     ForgotPwdModalComponent,
     SbButtonAmazonLoginComponent,
     SbButtonFacebookLoginComponent,
-    SbButtonGoogleLoginComponent
+    SbButtonGoogleLoginComponent,
+    SbButtonMicrosoftLoginComponent
 ],
   providers: [LoginJwtStateService],
   standalone: true,
@@ -50,6 +52,7 @@ export class LoginJwtComponent implements OnInit {
   protected _showGoogle = this._state.showGoogleLogin
   protected _showFacebook = this._state.showFacebookLogin
   protected _showAmazon = this._state.showAmazonLogin
+  protected _showMicrosoft = this._state.showMicrosoftLogin
 
   protected _showForgotPwd = signal(false)
 
@@ -60,8 +63,8 @@ export class LoginJwtComponent implements OnInit {
   constructor() {
 
     // Ensure user is signed out from any previous social login sessions
-    // if (this._isBrowser)
-    //   this._socialAuth.signOut()
+    if (this._isBrowser)
+      this._socialAuth.signOut()
 
     effect(() => {
       if (this._state.loginSuccess()) {

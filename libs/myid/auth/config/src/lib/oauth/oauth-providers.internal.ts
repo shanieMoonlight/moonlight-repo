@@ -1,6 +1,6 @@
-import { AmazonLoginProvider, BaseLoginProvider, FacebookLoginProvider, GoogleLoginProvider } from '@abacritt/angularx-social-login';
+import { AmazonLoginProvider, BaseLoginProvider, FacebookLoginProvider, GoogleLoginProvider, MicrosoftLoginProvider } from '@abacritt/angularx-social-login';
 import { Provider, PLATFORM_ID } from '@angular/core';
-import { MyIdOauthProviderDef, MYID_HAS_GOOGLE, MYID_HAS_FACEBOOK, MYID_HAS_AMAZON, MYID_GOOGLE_PROVIDER, MYID_FACEBOOK_PROVIDER, MYID_AMAZON_PROVIDER, MyIdOauthProviderId } from './tokens';
+import { MyIdOauthProviderDef, MYID_HAS_GOOGLE, MYID_HAS_FACEBOOK, MYID_HAS_AMAZON, MYID_GOOGLE_PROVIDER, MYID_FACEBOOK_PROVIDER, MYID_AMAZON_PROVIDER, MyIdOauthProviderId, MYID_MICROSOFT_PROVIDER, MYID_HAS_MICROSOFT } from './tokens';
 import { isPlatformBrowser } from '@angular/common';
 
 // NOTE: This file contains internal helper builders and token-makers used
@@ -77,6 +77,28 @@ export function buildAmazonProvider(clientId: string) {
 
 //- - - - - - - - - - //
 
+/**
+ * Build a Microsoft provider entry for `SocialAuthServiceConfig.providers`.
+ *
+ * Returns `{ id, provider }` where `provider` is an instance of
+ * `MicrosoftLoginProvider` configured with the supplied `clientId` and
+ * recommended options.
+ *
+ * @param clientId Microsoft OAuth client id
+ */
+export function buildMicrosoftProvider(clientId: string) {
+    return {
+        id: MicrosoftLoginProvider.PROVIDER_ID,
+        provider: new MicrosoftLoginProvider(
+            clientId,
+            // Using defaults, uncomment the following line to specify scopes explicitly
+            { scopes: ['User.Read']}
+        )
+    };
+}
+
+//- - - - - - - - - - //
+
 
 /**
  * Generic helper to build a `{ id, provider }` entry when a caller already
@@ -135,6 +157,12 @@ export function makePerProviderTokens(id: MyIdOauthProviderId): Provider[] {
             metaToken = MYID_AMAZON_PROVIDER;
             providerId = AmazonLoginProvider.PROVIDER_ID;
             displayName = 'Amazon';
+            break;
+        case 'microsoft':
+            boolToken = MYID_HAS_MICROSOFT;
+            metaToken = MYID_MICROSOFT_PROVIDER;
+            providerId = MicrosoftLoginProvider.PROVIDER_ID;
+            displayName = 'Microsoft';
             break;
         default:
             throw new Error(`Unsupported provider id: ${id}`);

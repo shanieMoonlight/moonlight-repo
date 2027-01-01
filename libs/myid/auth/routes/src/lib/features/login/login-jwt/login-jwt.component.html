@@ -32,8 +32,9 @@
       @if(_showAmazon()){
         <sb-button-amazon-login/>
       }
-      <!-- 
-      <sb-button-microsoft-login/> -->
+      @if(_showMicrosoft()){
+        <sb-button-microsoft-login/>
+      }
     </div>
 </ng-template>
 
