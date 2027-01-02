@@ -13,13 +13,13 @@ import { SocialAuthService } from '@abacritt/angularx-social-login';
 import { MyIdRouter } from '@spider-baby/myid-auth/config';
 
 @Component({ selector: 'sb-button-google-login', standalone: true, template: '' })
-class StubGoogleButton {}
+class StubGoogleButton { }
 
 @Component({ selector: 'sb-button-facebook-login', standalone: true, template: '' })
-class StubFacebookButton {}
+class StubFacebookButton { }
 
 @Component({ selector: 'sb-button-amazon-login', standalone: true, template: '' })
-class StubAmazonButton {}
+class StubAmazonButton { }
 
 const mockActRoute = {
   queryParamMap: of({ get: () => null }),
@@ -37,7 +37,10 @@ describe('LoginCkiComponent (template)', () => {
       showGoogleLogin: () => true,
       showFacebookLogin: () => false,
       showAmazonLogin: () => false,
-      successMsg: () => '', errorMsg: () => '', loading: () => false,
+      showMicrosoftLogin: () => false,
+      successMsg: () => '',
+      errorMsg: () => '',
+      loading: () => false,
       loginCookie: jest.fn(), forgotPassword: jest.fn(), loginGoogleCookie: jest.fn(),
       loginSuccess: () => false,
       twoFactorData: () => undefined,
@@ -73,6 +76,7 @@ describe('LoginCkiComponent (template)', () => {
       showGoogleLogin: () => false,
       showFacebookLogin: () => false,
       showAmazonLogin: () => false,
+      showMicrosoftLogin: () => false,
       successMsg: () => '', errorMsg: () => '', loading: () => false,
       loginCookie: jest.fn(), forgotPassword: jest.fn(), loginGoogleCookie: jest.fn(),
       loginSuccess: () => false,
@@ -107,6 +111,7 @@ describe('LoginCkiComponent (template)', () => {
       showGoogleLogin: () => false,
       showFacebookLogin: () => true,
       showAmazonLogin: () => false,
+      showMicrosoftLogin: () => false,
       successMsg: () => '', errorMsg: () => '', loading: () => false,
       loginCookie: jest.fn(), forgotPassword: jest.fn(), loginGoogleCookie: jest.fn(),
       loginSuccess: () => false,
@@ -142,6 +147,7 @@ describe('LoginCkiComponent (template)', () => {
       showGoogleLogin: () => false,
       showFacebookLogin: () => false,
       showAmazonLogin: () => true,
+      showMicrosoftLogin: () => false,
       successMsg: () => '', errorMsg: () => '', loading: () => false,
       loginCookie: jest.fn(), forgotPassword: jest.fn(), loginGoogleCookie: jest.fn(),
       loginSuccess: () => false,

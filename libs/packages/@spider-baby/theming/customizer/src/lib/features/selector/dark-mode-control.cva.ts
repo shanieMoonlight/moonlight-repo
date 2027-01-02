@@ -1,4 +1,4 @@
-import { Component, forwardRef, ChangeDetectionStrategy } from '@angular/core';
+import { Component, forwardRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { DarkModeType } from '@spider-baby/material-theming/config';
@@ -9,7 +9,6 @@ import { DarkModeType } from '@spider-baby/material-theming/config';
     imports: [MatRadioModule],
     templateUrl: './dark-mode-control.cva.html',
     styleUrls: ['./dark-mode-control.cva.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     providers: [
         {
             provide: NG_VALUE_ACCESSOR,

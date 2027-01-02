@@ -1,4 +1,4 @@
-import { Component, DebugElement, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, DebugElement, inject, ChangeDetectionStrategy, signal } from '@angular/core';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { By } from '@angular/platform-browser';
@@ -10,7 +10,6 @@ import { FormUtility } from '../../form-utility';
 @Component({
     standalone: true,
     imports: [ReactiveFormsModule, FirstErrorDirective],
-    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <form [formGroup]="testForm" 
           [sbFormControlFirstError]="testForm"
@@ -46,12 +45,11 @@ class TestHostComponent {
 @Component({
         standalone: true,
         imports: [ReactiveFormsModule, FirstErrorDirective],
-        changeDetection: ChangeDetectionStrategy.Eager,
         template: `
         <form [formGroup]="testForm" [sbFormControlFirstError]="testForm" data-testid="dynamic-form">
             <input formControlName="email" data-testid="dynamic-email-input">
 
-            @if(showOptional) {
+            @if(showOptional()) {
                 <input formControlName="username" data-testid="dynamic-username-input">
             }
         </form>
@@ -60,7 +58,7 @@ class TestHostComponent {
 class DynamicVisibilityHostComponent {
         private fb: FormBuilder = inject(FormBuilder);
 
-        showOptional = false;
+        showOptional = signal(false);
 
         testForm = this.fb.group({
                 email: ['', [Validators.required, Validators.email]],
@@ -71,13 +69,12 @@ class DynamicVisibilityHostComponent {
     @Component({
         standalone: true,
         imports: [ReactiveFormsModule, FirstErrorDirective],
-        changeDetection: ChangeDetectionStrategy.Eager,
         template: `
         <form [formGroup]="testForm" [sbFormControlFirstError]="testForm" data-testid="array-form">
             <div formArrayName="aliases">
             <input [formControlName]="0" data-testid="alias-0-input">
 
-            @if(showExtra) {
+            @if(showExtra()) {
                 <input [formControlName]="1" data-testid="alias-1-input">
             }
             </div>
@@ -87,7 +84,7 @@ class DynamicVisibilityHostComponent {
     class FormArrayVisibilityHostComponent {
         private fb: FormBuilder = inject(FormBuilder);
 
-        showExtra = false;
+        showExtra = signal(false);
 
         testForm = this.fb.group({
             aliases: this.fb.array([
@@ -104,13 +101,12 @@ class DynamicVisibilityHostComponent {
 @Component({
     standalone: true,
     imports: [ReactiveFormsModule, FirstErrorDirective],
-    changeDetection: ChangeDetectionStrategy.Eager,
     template: `
     <form [formGroup]="testForm" [sbFormControlFirstError]="testForm" data-testid="array-formcontrol-form">
         <div formArrayName="aliases">
             <input [formControl]="aliases.at(0)" data-testid="fc-alias-0-input">
 
-            @if(showExtra) {
+            @if(showExtra()) {
                 <input [formControl]="aliases.at(1)" data-testid="fc-alias-1-input">
             }
         </div>
@@ -120,7 +116,7 @@ class DynamicVisibilityHostComponent {
 class FormArrayFormControlHostComponent {
     private fb: FormBuilder = inject(FormBuilder);
 
-    showExtra = false;
+    showExtra = signal(false);
 
     testForm = this.fb.group({
         aliases: this.fb.array([
@@ -154,11 +150,11 @@ describe('FirstErrorDirective', () => {
         fixture = TestBed.createComponent(TestHostComponent);
         component = fixture.componentInstance;
 
+        fixture.detectChanges();
+
         // Get the directive instance
         directiveElement = fixture.debugElement.query(By.directive(FirstErrorDirective));
         directiveInstance = directiveElement.injector.get(FirstErrorDirective);
-
-        fixture.detectChanges();
     });
 
     afterEach(() => {
@@ -192,15 +188,13 @@ describe('FirstErrorDirective', () => {
                 ['required', (fieldName) => `Custom: ${fieldName} is required`]
             ]);
 
-            component.customMessages = customMessages;
-            fixture.detectChanges();
+            directiveInstance.customErrorMessages = customMessages;
 
             expect(directiveInstance.customErrorMessages).toBe(customMessages);
         });
 
         it('should update showUntouched input', () => {
-            component.showUntouched = true;
-            fixture.detectChanges();
+            directiveInstance.showUntouched = true;
 
             expect(directiveInstance.showUntouched).toBe(true);
         });
@@ -263,8 +257,7 @@ describe('FirstErrorDirective', () => {
             expect(component.testForm.get('password')?.errors?.['firstError']).toBe('Password must be at least 8 characters.');
             expect(component.testForm.get('confirmPassword')?.errors?.['firstError']).toBe('Confirm Password is required.');
         })); it('should only process untouched controls when showUntouched is true', fakeAsync(() => {
-            component.showUntouched = true;
-            fixture.detectChanges();
+            directiveInstance.showUntouched = true;
 
             component.testForm.patchValue({
                 email: 'test@example.com',
@@ -300,8 +293,7 @@ describe('FirstErrorDirective', () => {
             expect(component.testForm.get('password')?.errors?.['firstError']).toBe('Password is required.');
             expect(component.testForm.get('confirmPassword')?.errors?.['firstError']).toBe('Confirm Password is required.');
         })); it('should not process untouched controls when showUntouched is false', fakeAsync(() => {
-            component.showUntouched = false;
-            fixture.detectChanges();
+            directiveInstance.showUntouched = false;
 
             // Make form invalid but keep controls untouched
             component.testForm.patchValue({
@@ -371,8 +363,7 @@ describe('FirstErrorDirective', () => {
                 ['minlength', (fieldName, errorValue) => `Custom: ${fieldName} needs ${errorValue?.requiredLength} chars`]
             ]);
 
-            component.customMessages = customMessages;
-            fixture.detectChanges();
+            directiveInstance.customErrorMessages = customMessages;
 
             component.testForm.patchValue({
                 email: 'test@example.com',
@@ -413,8 +404,7 @@ describe('FirstErrorDirective', () => {
                 // No custom message for minlength
             ]);
 
-            component.customMessages = customMessages;
-            fixture.detectChanges();
+            directiveInstance.customErrorMessages = customMessages;
 
             component.testForm.patchValue({
                 email: 'test@example.com',
@@ -604,8 +594,7 @@ describe('FirstErrorDirective', () => {
         }));
 
         it('should handle null/undefined custom messages', fakeAsync(() => {
-            component.customMessages = undefined;
-            fixture.detectChanges();
+            directiveInstance.customErrorMessages = undefined;
 
             component.testForm.patchValue({
                 email: 'test@example.com',
@@ -764,7 +753,7 @@ describe('FirstErrorDirective', () => {
             expect(dynamicFixture.debugElement.query(By.css('[data-testid="dynamic-username-input"]'))).toBeNull();
             expect(usernameControl?.errors?.['firstError']).toBeUndefined();
 
-            dynamicComponent.showOptional = true;
+            dynamicComponent.showOptional.set(true);
             dynamicFixture.detectChanges();
 
             const usernameInput = dynamicFixture.debugElement.query(By.css('[data-testid="dynamic-username-input"]'))?.nativeElement as HTMLInputElement;
@@ -787,7 +776,7 @@ describe('FirstErrorDirective', () => {
             tick();
             dynamicFixture.detectChanges();
 
-            dynamicComponent.showOptional = true;
+            dynamicComponent.showOptional.set(true);
             dynamicFixture.detectChanges();
 
             let usernameInput = dynamicFixture.debugElement.query(By.css('[data-testid="dynamic-username-input"]'))?.nativeElement as HTMLInputElement;
@@ -797,9 +786,9 @@ describe('FirstErrorDirective', () => {
             expect(usernameControl?.errors?.['firstError']).toBe('Username is required.');
 
             usernameControl?.setErrors({ required: true });
-            dynamicComponent.showOptional = false;
+            dynamicComponent.showOptional.set(false);
             dynamicFixture.detectChanges();
-            dynamicComponent.showOptional = true;
+            dynamicComponent.showOptional.set(true);
             dynamicFixture.detectChanges();
 
             usernameInput = dynamicFixture.debugElement.query(By.css('[data-testid="dynamic-username-input"]'))?.nativeElement as HTMLInputElement;
@@ -839,7 +828,7 @@ describe('FirstErrorDirective', () => {
             expect(formArrayFixture.debugElement.query(By.css('[data-testid="alias-1-input"]'))).toBeNull();
             expect(secondAlias.errors?.['firstError']).toBeUndefined();
 
-            formArrayComponent.showExtra = true;
+            formArrayComponent.showExtra.set(true);
             formArrayFixture.detectChanges();
 
             const secondAliasInput = formArrayFixture.debugElement.query(By.css('[data-testid="alias-1-input"]'))?.nativeElement as HTMLInputElement;
@@ -854,7 +843,7 @@ describe('FirstErrorDirective', () => {
         it('should set firstError on touched FormArray controls during statusChanges without focusout', fakeAsync(() => {
             const secondAlias = formArrayComponent.aliases.at(1);
 
-            formArrayComponent.showExtra = true;
+            formArrayComponent.showExtra.set(true);
             formArrayFixture.detectChanges();
 
             formArrayComponent.aliases.at(0).setValue('validAlias');
@@ -896,7 +885,7 @@ describe('FirstErrorDirective', () => {
         it('sets firstError for touched FormArray control bound with [formControl] without requiring focusout', fakeAsync(() => {
             const secondAlias = formArrayFormControlComponent.aliases.at(1);
 
-            formArrayFormControlComponent.showExtra = true;
+            formArrayFormControlComponent.showExtra.set(true);
             formArrayFormControlFixture.detectChanges();
 
             formArrayFormControlComponent.aliases.at(0).setValue('validAlias');

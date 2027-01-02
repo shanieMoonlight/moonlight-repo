@@ -15,7 +15,6 @@ import { FirstErrorMatComponent } from './first-error-mat.component';
     </ng-template>
   `,
     standalone: true,
-    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FirstErrorMatComponent, NgTemplateOutlet, MatFormFieldModule]
 })
 class TestHostComponent {
